@@ -484,7 +484,10 @@
     50% { margin-bottom: 2.5px; }
   }
   #car-svg.driving {
-    animation: carBounce 0.36s ease-in-out infinite;
+    animation-name: carBounce;
+    animation-duration: var(--car-bounce-duration, 0.36s);
+    animation-timing-function: ease-in-out;
+    animation-iteration-count: infinite;
   }
   .car-headlight-beam,
   .car-taillight-glow {
@@ -1169,11 +1172,25 @@ function initSpeedometerDial() {
   }
 }
 
-function setCarMovingState(isMoving) {
+function setCarMovementBySpeed(kmh) {
   const carSvg = document.getElementById("car-svg");
-  if (carSvg) {
-    carSvg.classList.toggle("driving", isMoving);
+  if (!carSvg) return;
+
+  const speed = Math.max(0, Number(kmh) || 0);
+  if (speed < 3) {
+    carSvg.classList.remove("driving");
+    return;
   }
+
+  let bounceDuration = "0.48s"; // Até 40 km/h: moderado
+  if (speed > 80) {
+    bounceDuration = "0.22s"; // Acima de 80 km/h: um pouco mais rápido
+  } else if (speed > 40) {
+    bounceDuration = "0.32s"; // De 41 até 80 km/h: médio
+  }
+
+  carSvg.style.setProperty("--car-bounce-duration", bounceDuration);
+  carSvg.classList.add("driving");
 }
 
 function syncMaxSpeedMarkerUI() {
@@ -1204,7 +1221,7 @@ function updateSpeedometerUI(kmh, statusMsg) {
   }
   syncMaxSpeedMarkerUI();
 
-  setCarMovingState(safeKmh >= 3);
+  setCarMovementBySpeed(safeKmh);
 
   if (statusMsg !== undefined) {
     const stEl = document.getElementById("speedo-status");
