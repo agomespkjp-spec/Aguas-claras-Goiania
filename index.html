@@ -812,7 +812,14 @@
     display: flex;
     align-items: center;
     justify-content: space-between;
+    flex-wrap: wrap;
     gap: 8px;
+  }
+  .radar-controls-group {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    flex-wrap: wrap;
   }
   .radar-badge-status {
     display: inline-flex;
@@ -843,19 +850,71 @@
     color: #ffffff;
     border: 1px solid rgba(255, 255, 255, 0.28);
     border-radius: 999px;
-    padding: 5px 11px;
+    padding: 5px 10px;
     font-size: 11px;
     font-weight: 700;
     cursor: pointer;
     display: inline-flex;
     align-items: center;
     gap: 5px;
+    transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
   }
   .btn-radar-sound.active {
     background: rgba(34, 197, 94, 0.25);
     border-color: #4ade80;
     color: #bbf7d0;
   }
+
+  /* Chave compacta estilo iOS/Pill para habilitar/desabilitar a vibração */
+  .vibrate-switch-btn {
+    background: rgba(255, 255, 255, 0.10);
+    color: rgba(255, 255, 255, 0.85);
+    border: 1px solid rgba(255, 255, 255, 0.24);
+    border-radius: 999px;
+    padding: 4px 8px 4px 9px;
+    font-size: 11px;
+    font-weight: 700;
+    font-family: inherit;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    user-select: none;
+    transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+  }
+  .vibrate-switch-btn.active {
+    background: rgba(34, 197, 94, 0.22);
+    border-color: rgba(74, 222, 128, 0.65);
+    color: #dcfce7;
+  }
+  .vibrate-pill-track {
+    width: 28px;
+    height: 16px;
+    border-radius: 999px;
+    background: rgba(148, 163, 184, 0.42);
+    position: relative;
+    display: inline-block;
+    flex-shrink: 0;
+    transition: background-color 0.22s ease;
+  }
+  .vibrate-switch-btn.active .vibrate-pill-track {
+    background: #22c55e;
+  }
+  .vibrate-pill-thumb {
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background: #ffffff;
+    position: absolute;
+    top: 2px;
+    left: 2px;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.35);
+    transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .vibrate-switch-btn.active .vibrate-pill-thumb {
+    transform: translateX(12px);
+  }
+
   .radar-main-display {
     display: flex;
     align-items: center;
@@ -996,7 +1055,7 @@
   <div class="header-inner">
     <div class="header-info">
       <h1 id="route-title">Águas Claras (DF) → Goiânia (GO)</h1>
-      <p>197 km • 11 paradas/referências • Passagem direta (~2h38)</p>
+      <p>197 km • 12 paradas/referências • Passagem direta (~2h38)</p>
     </div>
     <div class="segmented-tabs" role="tablist" aria-label="Alternar visualização">
       <button type="button" id="tab-roteiro" class="seg-tab active" role="tab" aria-selected="true" onclick="openRoteiro(event)">Roteiro</button>
@@ -1011,7 +1070,7 @@
 
   <div class="page-container">
     <div class="toolbar">
-      <span id="status-text">0 de 11 (0,0%)</span>
+      <span id="status-text">0 de 12 (0,0%)</span>
       <div class="toolbar-actions">
         <div id="dir-switch" class="dir-switch" role="switch" aria-checked="false" aria-label="Sentido da viagem: Ida ou Volta" onclick="toggleDirection()">
           <span id="dir-opt-ida" class="dir-opt active">Ida</span>
@@ -1141,16 +1200,16 @@
           <span class="next-city-caption">Próximas 3 cidades</span>
           <div id="next-cities-list" class="next-cities-list">
             <div class="next-city-row">
-              <span class="next-city-name">1. Samambaia (DF)</span>
+              <span class="next-city-name">1. Taguatinga (DF)</span>
+              <span class="next-city-dist-badge">6 km</span>
+            </div>
+            <div class="next-city-row secondary">
+              <span class="next-city-name">2. Samambaia (DF)</span>
               <span class="next-city-dist-badge">15 km</span>
             </div>
             <div class="next-city-row secondary">
-              <span class="next-city-name">2. Santo Antônio do Descoberto (GO)</span>
+              <span class="next-city-name">3. Santo Antônio do Descoberto (GO)</span>
               <span class="next-city-dist-badge">33 km</span>
-            </div>
-            <div class="next-city-row secondary">
-              <span class="next-city-name">3. Alexânia (GO)</span>
-              <span class="next-city-dist-badge">66 km</span>
             </div>
           </div>
         </div>
@@ -1203,10 +1262,18 @@
     <div id="radar-hero-card" class="radar-hero-card">
       <div class="radar-hero-top">
         <span id="radar-status-badge" class="radar-badge-status">● Próximo Radar</span>
-        <button type="button" id="btn-radar-sound" class="btn-radar-sound" onclick="toggleRadarSound()">
-          <span id="radar-sound-icon">🔇</span>
-          <span id="radar-sound-label">Alerta Sonoro: Off</span>
-        </button>
+        <div class="radar-controls-group">
+          <button type="button" id="btn-radar-vibrate" class="vibrate-switch-btn active" role="switch" aria-checked="true" aria-label="Ativar ou desativar alerta por vibração" onclick="toggleRadarVibrate()">
+            <span>Vibração</span>
+            <span class="vibrate-pill-track" aria-hidden="true">
+              <span class="vibrate-pill-thumb"></span>
+            </span>
+          </button>
+          <button type="button" id="btn-radar-sound" class="btn-radar-sound" onclick="toggleRadarSound()">
+            <span id="radar-sound-icon">🔇</span>
+            <span id="radar-sound-label">Som: Off</span>
+          </button>
+        </div>
       </div>
 
       <div class="radar-main-display">
@@ -1233,13 +1300,13 @@
     </div>
 
     <div class="radar-footnote">
-      Alerta automático a <strong>2,0 km</strong> do próximo radar e reforçado a <strong>1,5 km</strong> se a velocidade GPS exceder o limite.
+      Alerta sonoro e/ou vibratório automático a <strong>2,0 km</strong> do próximo radar e reforçado a <strong>1,5 km</strong> se a velocidade GPS exceder o limite.
     </div>
   </div>
 </div>
 
 <script>
-const idaStops = [{"ordem": 1, "cidade": "Águas Claras (DF)", "minsToNext": 18, "distAcum": 0.0, "pctViagem": 0.0, "lat": -15.8347, "lon": -48.0267}, {"ordem": 2, "cidade": "Samambaia (DF)", "minsToNext": 14, "distAcum": 15.0, "pctViagem": 7.6, "lat": -15.8753, "lon": -48.0853}, {"ordem": 3, "cidade": "Santo Antônio do Descoberto (GO)", "minsToNext": 18, "distAcum": 33.0, "pctViagem": 16.8, "lat": -15.9417, "lon": -48.2611}, {"ordem": 4, "cidade": "Outlet Premium (Alexânia-GO)", "minsToNext": 5, "distAcum": 60.0, "pctViagem": 30.5, "lat": -16.0636, "lon": -48.4633}, {"ordem": 5, "cidade": "Alexânia (GO)", "minsToNext": 11, "distAcum": 66.0, "pctViagem": 33.5, "lat": -16.0825, "lon": -48.5072}, {"ordem": 6, "cidade": "Jerivá (Abadiânia-GO)", "minsToNext": 14, "distAcum": 82.0, "pctViagem": 41.6, "lat": -16.1436, "lon": -48.6228}, {"ordem": 7, "cidade": "Abadiânia (GO)", "minsToNext": 24, "distAcum": 103.0, "pctViagem": 52.3, "lat": -16.2044, "lon": -48.7072}, {"ordem": 8, "cidade": "Anápolis (GO)", "minsToNext": 22, "distAcum": 141.0, "pctViagem": 71.6, "lat": -16.3281, "lon": -48.9531}, {"ordem": 9, "cidade": "Terezópolis de Goiás (GO)", "minsToNext": 14, "distAcum": 171.0, "pctViagem": 86.8, "lat": -16.4694, "lon": -49.0972}, {"ordem": 10, "cidade": "Goianápolis (GO)", "minsToNext": 16, "distAcum": 181.0, "pctViagem": 91.9, "lat": -16.5106, "lon": -49.0247}, {"ordem": 11, "cidade": "Goiânia (GO)", "minsToNext": 0, "distAcum": 197.0, "pctViagem": 100.0, "lat": -16.6869, "lon": -49.2648}];
+const idaStops = [{"ordem": 1, "cidade": "Águas Claras (DF)", "minsToNext": 8, "distAcum": 0.0, "pctViagem": 0.0, "lat": -15.8347, "lon": -48.0267}, {"ordem": 2, "cidade": "Taguatinga (DF)", "minsToNext": 10, "distAcum": 6.0, "pctViagem": 3.0, "lat": -15.8395, "lon": -48.0555}, {"ordem": 3, "cidade": "Samambaia (DF)", "minsToNext": 14, "distAcum": 15.0, "pctViagem": 7.6, "lat": -15.8753, "lon": -48.0853}, {"ordem": 4, "cidade": "Santo Antônio do Descoberto (GO)", "minsToNext": 18, "distAcum": 33.0, "pctViagem": 16.8, "lat": -15.9417, "lon": -48.2611}, {"ordem": 5, "cidade": "Outlet Premium (Alexânia-GO)", "minsToNext": 5, "distAcum": 60.0, "pctViagem": 30.5, "lat": -16.0636, "lon": -48.4633}, {"ordem": 6, "cidade": "Alexânia (GO)", "minsToNext": 11, "distAcum": 66.0, "pctViagem": 33.5, "lat": -16.0825, "lon": -48.5072}, {"ordem": 7, "cidade": "Jerivá (Abadiânia-GO)", "minsToNext": 14, "distAcum": 82.0, "pctViagem": 41.6, "lat": -16.1436, "lon": -48.6228}, {"ordem": 8, "cidade": "Abadiânia (GO)", "minsToNext": 24, "distAcum": 103.0, "pctViagem": 52.3, "lat": -16.2044, "lon": -48.7072}, {"ordem": 9, "cidade": "Anápolis (GO)", "minsToNext": 22, "distAcum": 141.0, "pctViagem": 71.6, "lat": -16.3281, "lon": -48.9531}, {"ordem": 10, "cidade": "Terezópolis de Goiás (GO)", "minsToNext": 14, "distAcum": 171.0, "pctViagem": 86.8, "lat": -16.4694, "lon": -49.0972}, {"ordem": 11, "cidade": "Goianápolis (GO)", "minsToNext": 16, "distAcum": 181.0, "pctViagem": 91.9, "lat": -16.5106, "lon": -49.0247}, {"ordem": 12, "cidade": "Goiânia (GO)", "minsToNext": 0, "distAcum": 197.0, "pctViagem": 100.0, "lat": -16.6869, "lon": -49.2648}];
 
 const idaRadars = [
   { id: "r01", nome: "Radar Fixo • EPTG / Águas Claras", local: "DF-085 • Saída Águas Claras", limite: 60, distIda: 1.5, lat: -15.8375, lon: -48.0340 },
@@ -1353,7 +1420,9 @@ let prevGpsFix = null;
 let latestUserCoords = null;
 let latestSpeedKmh = 0;
 let radarSoundEnabled = safeStorage.get("goiania_radar_sound") === "1";
+let radarVibrateEnabled = safeStorage.get("goiania_radar_vibrate") !== "0";
 let lastBeepTs = 0;
+let lastVibrateTs = 0;
 let audioCtx = null;
 const SPEEDO_MAX_KMH = 180;
 
@@ -1371,11 +1440,43 @@ function getOrderedRadars() {
 }
 
 function triggerRadarVibration(isOverspeed) {
+  if (!radarVibrateEnabled) return;
+  const now = Date.now();
+  const minInterval = isOverspeed ? 1800 : 4500;
+  if (now - lastVibrateTs < minInterval) return;
+  lastVibrateTs = now;
+
   try {
     if (typeof navigator !== "undefined" && typeof navigator.vibrate === "function") {
-      navigator.vibrate(isOverspeed ? [180, 90, 220] : [160, 80, 160]);
+      navigator.vibrate(isOverspeed ? [220, 90, 220, 90, 280] : [180, 90, 180]);
     }
   } catch (e) {}
+}
+
+function toggleRadarVibrate() {
+  radarVibrateEnabled = !radarVibrateEnabled;
+  safeStorage.set("goiania_radar_vibrate", radarVibrateEnabled ? "1" : "0");
+  syncRadarVibrateSwitch();
+  if (radarVibrateEnabled) {
+    try {
+      if (typeof navigator !== "undefined" && typeof navigator.vibrate === "function") {
+        navigator.vibrate(80);
+      }
+    } catch (e) {}
+  } else {
+    try {
+      if (typeof navigator !== "undefined" && typeof navigator.vibrate === "function") {
+        navigator.vibrate(0);
+      }
+    } catch (e) {}
+  }
+}
+
+function syncRadarVibrateSwitch() {
+  const btn = document.getElementById("btn-radar-vibrate");
+  if (!btn) return;
+  btn.classList.toggle("active", radarVibrateEnabled);
+  btn.setAttribute("aria-checked", radarVibrateEnabled ? "true" : "false");
 }
 
 function playRadarBeep(isOverspeed) {
@@ -1384,8 +1485,6 @@ function playRadarBeep(isOverspeed) {
   const minInterval = isOverspeed ? 1800 : 4500;
   if (now - lastBeepTs < minInterval) return;
   lastBeepTs = now;
-
-  triggerRadarVibration(isOverspeed);
 
   try {
     if (!audioCtx) {
@@ -1441,7 +1540,7 @@ function syncRadarSoundButton() {
   if (!btn || !icon || !label) return;
   btn.classList.toggle("active", radarSoundEnabled);
   icon.textContent = radarSoundEnabled ? "🔊" : "🔇";
-  label.textContent = radarSoundEnabled ? "Alerta Sonoro: On" : "Alerta Sonoro: Off";
+  label.textContent = radarSoundEnabled ? "Som: On" : "Som: Off";
 }
 
 function updateRadarUI() {
@@ -1519,8 +1618,10 @@ function updateRadarUI() {
   }
 
   if (isOverspeed) {
+    triggerRadarVibration(true);
     playRadarBeep(true);
   } else if (isNear) {
+    triggerRadarVibration(false);
     playRadarBeep(false);
   }
 }
@@ -2067,6 +2168,7 @@ function updateCarHeadlightByTime() {
 
 initSpeedometerDial();
 syncMaxSpeedMarkerUI();
+syncRadarVibrateSwitch();
 syncRadarSoundButton();
 applyDirectionUI();
 updateCarHeadlightByTime();
