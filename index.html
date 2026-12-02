@@ -480,8 +480,8 @@
     justify-content: center;
   }
   @keyframes carBounce {
-    0%, 100% { margin-bottom: 0px; }
-    50% { margin-bottom: 2.5px; }
+    0%, 100% { translate: 0 0px; }
+    50% { translate: 0 -2.5px; }
   }
   #car-svg.driving {
     animation-name: carBounce;
@@ -1001,7 +1001,7 @@
 <script>
 const idaStops = [{"ordem": 1, "cidade": "Águas Claras (DF)", "minsToNext": 18, "distAcum": 0.0, "pctViagem": 0.0, "lat": -15.8347, "lon": -48.0267}, {"ordem": 2, "cidade": "Samambaia (DF)", "minsToNext": 14, "distAcum": 15.0, "pctViagem": 7.6, "lat": -15.8753, "lon": -48.0853}, {"ordem": 3, "cidade": "Santo Antônio do Descoberto (GO)", "minsToNext": 18, "distAcum": 33.0, "pctViagem": 16.8, "lat": -15.9417, "lon": -48.2611}, {"ordem": 4, "cidade": "Outlet Premium (Alexânia-GO)", "minsToNext": 5, "distAcum": 60.0, "pctViagem": 30.5, "lat": -16.0636, "lon": -48.4633}, {"ordem": 5, "cidade": "Alexânia (GO)", "minsToNext": 11, "distAcum": 66.0, "pctViagem": 33.5, "lat": -16.0825, "lon": -48.5072}, {"ordem": 6, "cidade": "Jerivá (Abadiânia-GO)", "minsToNext": 14, "distAcum": 82.0, "pctViagem": 41.6, "lat": -16.1436, "lon": -48.6228}, {"ordem": 7, "cidade": "Abadiânia (GO)", "minsToNext": 24, "distAcum": 103.0, "pctViagem": 52.3, "lat": -16.2044, "lon": -48.7072}, {"ordem": 8, "cidade": "Anápolis (GO)", "minsToNext": 22, "distAcum": 141.0, "pctViagem": 71.6, "lat": -16.3281, "lon": -48.9531}, {"ordem": 9, "cidade": "Terezópolis de Goiás (GO)", "minsToNext": 14, "distAcum": 171.0, "pctViagem": 86.8, "lat": -16.4694, "lon": -49.0972}, {"ordem": 10, "cidade": "Goianápolis (GO)", "minsToNext": 16, "distAcum": 181.0, "pctViagem": 91.9, "lat": -16.5106, "lon": -49.0247}, {"ordem": 11, "cidade": "Goiânia (GO)", "minsToNext": 0, "distAcum": 197.0, "pctViagem": 100.0, "lat": -16.6869, "lon": -49.2648}];
 
-const GPS_TRIGGER_RADIUS_KM = 2.5;
+const GPS_TRIGGER_RADIUS_KM = 12.0;
 const TOTAL_DIST_KM = idaStops[idaStops.length - 1].distAcum;
 
 const voltaStops = (() => {
@@ -1440,14 +1440,8 @@ function onGpsSuccess(position) {
   stops.forEach((stop, idx) => {
     const dist = haversineKm(userLat, userLon, stop.lat, stop.lon);
     if (dist < nearestDist) { nearestDist = dist; nearestIdx = idx; }
-    // Só marca o ponto se estiver dentro do raio de 2,5 km E for o ponto mais próximo no momento
     if (dist <= GPS_TRIGGER_RADIUS_KM && idx > highestMatchedIdx) highestMatchedIdx = idx;
   });
-
-  // Garante que apenas o ponto realmente mais próximo seja validado quando dentro do raio
-  if (highestMatchedIdx !== -1 && highestMatchedIdx !== nearestIdx) {
-    highestMatchedIdx = nearestDist <= GPS_TRIGGER_RADIUS_KM ? nearestIdx : -1;
-  }
 
   let updated = false;
   if (highestMatchedIdx > passedUpToIndex) {
