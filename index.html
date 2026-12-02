@@ -4,7 +4,9 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
+<meta name="theme-color" content="#0b335c">
 <meta name="apple-mobile-web-app-title" content="Roteiro Goiânia">
 <title>Roteiro GPS: Águas Claras (DF) → Goiânia (GO)</title>
 <style>
@@ -34,18 +36,24 @@
     box-sizing: border-box;
     -webkit-tap-highlight-color: transparent;
   }
-  html, body {
+  html {
     width: 100%;
+    height: 100%;
+    background-color: #0b335c;
+    -webkit-text-size-adjust: 100%;
+  }
+  body {
+    width: 100%;
+    min-height: 100%;
     max-width: 100%;
     overflow-x: hidden;
     margin: 0;
     padding: 0;
-  }
-  body {
     font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
     background-color: var(--bg);
     color: var(--text);
-    padding-bottom: 24px;
+    padding-bottom: calc(env(safe-area-inset-bottom, 0px) + 24px);
+    -webkit-font-smoothing: antialiased;
   }
 
   /* =========================================================
@@ -55,19 +63,22 @@
     width: 100%;
     max-width: 920px;
     margin: 0 auto;
+    background-color: var(--bg);
   }
   header {
     width: 100%;
     background: linear-gradient(135deg, #0b335c 0%, #16497a 55%, #1d5a94 100%);
     color: #fff;
-    padding-top: calc(env(safe-area-inset-top, 20px) + 12px) !important;
-    padding-left: calc(env(safe-area-inset-left, 0px) + 14px) !important;
-    padding-right: calc(env(safe-area-inset-right, 0px) + 14px) !important;
+    padding-top: calc(env(safe-area-inset-top, 0px) + 12px);
+    padding-left: calc(env(safe-area-inset-left, 0px) + 14px);
+    padding-right: calc(env(safe-area-inset-right, 0px) + 14px);
     padding-bottom: 12px;
     position: sticky;
     top: 0;
     z-index: 30;
     box-shadow: 0 2px 10px rgba(0,0,0,0.18);
+    transform: translateZ(0);
+    -webkit-transform: translateZ(0);
   }
   .header-inner {
     max-width: 920px;
@@ -338,7 +349,7 @@
     display: flex;
     justify-content: center;
     align-items: center;
-    padding: 18px 12px 8px;
+    padding: 18px 12px calc(env(safe-area-inset-bottom, 0px) + 16px);
   }
   .btn-reset-bottom {
     background: #edf2f7;
@@ -368,6 +379,7 @@
     flex-direction: column;
     position: relative;
     overflow-x: hidden;
+    padding-bottom: calc(env(safe-area-inset-bottom, 0px) + 12px);
   }
   #page-estatistica::before {
     content: "";
@@ -380,9 +392,9 @@
     pointer-events: none;
   }
   .stats-topbar {
-    padding-top: calc(env(safe-area-inset-top, 20px) + 10px) !important;
-    padding-left: calc(env(safe-area-inset-left, 0px) + 14px) !important;
-    padding-right: calc(env(safe-area-inset-right, 0px) + 14px) !important;
+    padding-top: calc(env(safe-area-inset-top, 20px) + 10px);
+    padding-left: calc(env(safe-area-inset-left, 0px) + 14px);
+    padding-right: calc(env(safe-area-inset-right, 0px) + 14px);
     padding-bottom: 4px;
     display: flex;
     align-items: center;
@@ -393,9 +405,7 @@
     margin: 0 auto;
   }
   .btn-back {
-    background: rgba(255, 255, 255, 0.14);
-    backdrop-filter: blur(10px);
-    -webkit-backdrop-filter: blur(10px);
+    background: rgba(15, 23, 42, 0.72);
     color: #ffffff;
     border: 1px solid rgba(255, 255, 255, 0.28);
     border-radius: 9px;
@@ -428,9 +438,8 @@
     display: flex;
     flex-direction: column;
     justify-content: space-between;
-    background: rgba(255, 255, 255, 0.10);
-    backdrop-filter: blur(16px);
-    -webkit-backdrop-filter: blur(16px);
+    /* Fundo sólido translúcido sem backdrop-filter para evitar embaçamento no WebKit iOS */
+    background: rgba(15, 23, 42, 0.68);
     border: 1px solid rgba(255, 255, 255, 0.22);
     border-radius: 22px;
     padding: 26px 14px 22px;
@@ -453,7 +462,7 @@
     width: 40px;
     height: 40px;
     border-radius: 12px;
-    background: rgba(255, 255, 255, 0.94);
+    background: #ffffff;
     display: flex;
     align-items: center;
     justify-content: center;
@@ -584,7 +593,7 @@
     display: inline-flex;
     align-items: center;
     gap: 4px;
-    background: rgba(15, 23, 42, 0.88);
+    background: #0f172a;
     padding: 3px 8px;
     border-radius: 8px;
     border: 1px solid rgba(74, 222, 128, 0.45);
@@ -606,7 +615,7 @@
   }
 
   .next-city-card {
-    background: rgba(15, 23, 42, 0.72);
+    background: rgba(15, 23, 42, 0.85);
     border: 1px solid rgba(56, 189, 248, 0.38);
     border-radius: 14px;
     padding: 12px 13px;
@@ -668,7 +677,6 @@
     font-weight: 800;
   }
 
-  /* Velocímetro Analógico + Digital Ampliados Proporcionalmente (~1.42x) */
   .speedometer-section {
     padding-top: 16px;
     border-top: 1px solid rgba(255, 255, 255, 0.16);
@@ -688,7 +696,6 @@
     width: 262px;
     height: 171px;
     overflow: visible;
-    filter: drop-shadow(0 6px 16px rgba(0, 0, 0, 0.36));
   }
   #speedo-needle-group {
     transform-origin: 120px 120px;
@@ -709,7 +716,7 @@
     display: flex;
     flex-direction: column;
     align-items: center;
-    background: rgba(15, 23, 42, 0.88);
+    background: #0f172a;
     border: 1.5px solid rgba(56, 189, 248, 0.5);
     border-radius: 15px;
     padding: 6px 20px 7px;
@@ -741,7 +748,7 @@
     text-align: center;
   }
 
-  /* Tablet e Computador (>= 680px): layout lado a lado ainda mais compacto e elegante */
+  /* Tablet e Computador (>= 680px) */
   @media (min-width: 680px) {
     .table-wrap { margin: 12px auto; }
     thead th { font-size: 11px; padding: 10px 6px; }
@@ -810,786 +817,4 @@
 
   <div class="page-container">
     <div class="toolbar">
-      <span id="status-text">0 de 11 (0,0%)</span>
-      <div class="toolbar-actions">
-        <div id="dir-switch" class="dir-switch" role="switch" aria-checked="false" aria-label="Sentido da viagem: Ida ou Volta" onclick="toggleDirection()">
-          <span id="dir-opt-ida" class="dir-opt active">Ida</span>
-          <span id="dir-opt-volta" class="dir-opt">Volta</span>
-        </div>
-        <button id="btn-gps" class="btn-gps" onclick="toggleGPS()">Ativar GPS</button>
-      </div>
-    </div>
-
-    <div id="gps-banner" class="gps-banner"></div>
-
-    <div class="table-wrap">
-      <table>
-        <thead>
-          <tr>
-            <th>Ord.</th>
-            <th>Cidade</th>
-            <th>% Viag.</th>
-            <th>Saída</th>
-            <th>Cheg.</th>
-            <th>Duração</th>
-          </tr>
-        </thead>
-        <tbody id="route-body"></tbody>
-      </table>
-    </div>
-
-    <div class="legend">
-      • <strong>Ativar GPS / Marcação Manual:</strong> monitora sua localização em tempo real (requer HTTPS) ou <strong>toque no nome/número da cidade</strong> para marcar sua passagem manualmente.<br>
-      • <strong>Duração:</strong> somatório contínuo das horas de viagem; zera sempre que você editar manualmente o horário de <strong>Saída</strong> de uma cidade intermediária.<br>
-      • <strong>Botão Zerar:</strong> limpa o progresso do GPS e restaura o horário inicial para <code>05:00</code>.
-    </div>
-
-    <div class="bottom-reset-wrap">
-      <button class="btn-reset-bottom" onclick="resetAll()">Zerar</button>
-    </div>
-  </div>
-</div>
-
-<!-- ==================== PÁGINA 2: ESTATÍSTICA ==================== -->
-<div id="page-estatistica">
-
-  <div class="stats-canvas">
-    <div class="journey-card">
-      <div class="journey-visual">
-        <!-- Início -->
-        <div class="endpoint-node">
-          <div id="start-icon-pill" class="icon-pill"></div>
-          <span id="start-endpoint-label" class="endpoint-label">&nbsp;</span>
-        </div>
-
-        <!-- Linha de progresso -->
-        <div class="track-wrapper">
-          <div id="car-marker" class="car-marker" style="left: 0%;">
-            <div id="city-tag" class="city-tag">
-              <span id="car-city-name">Águas Claras (DF)</span>
-              <span id="car-city-pct" class="city-tag-pct">0,0%</span>
-            </div>
-            <div class="city-tag-connector" aria-hidden="true"></div>
-            <svg id="car-svg" viewBox="-12 0 154 42" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Progresso do SUV">
-              <defs>
-                <linearGradient id="headlightBeamGrad" x1="67" y1="18.5" x2="139" y2="21.5" gradientUnits="userSpaceOnUse">
-                  <stop offset="0%" stop-color="#fef08a" stop-opacity="0.90"/>
-                  <stop offset="50%" stop-color="#fde047" stop-opacity="0.42"/>
-                  <stop offset="100%" stop-color="#fef08a" stop-opacity="0"/>
-                </linearGradient>
-                <linearGradient id="taillightBeamGrad" x1="8" y1="18" x2="-10" y2="18" gradientUnits="userSpaceOnUse">
-                  <stop offset="0%" stop-color="#ef4444" stop-opacity="0.88"/>
-                  <stop offset="60%" stop-color="#dc2626" stop-opacity="0.35"/>
-                  <stop offset="100%" stop-color="#ef4444" stop-opacity="0"/>
-                </linearGradient>
-              </defs>
-              <!-- Facho de farol dianteiro dobrado (visível ao anoitecer / noite) -->
-              <polygon class="car-headlight-beam" points="67,16.5 139,8.5 139,30.5 67,20.2" fill="url(#headlightBeamGrad)"/>
-              <!-- Brilho da lanterna traseira vermelha (visível ao anoitecer / noite) -->
-              <polygon class="car-taillight-glow" points="8,15.5 -10,12.0 -10,23.5 8,19.8" fill="url(#taillightBeamGrad)"/>
-              <!-- Rack de teto do SUV -->
-              <path d="M16 3.5H39.5" stroke="#e2e8f0" stroke-width="1.6" stroke-linecap="round"/>
-              <line x1="19" y1="3.5" x2="19" y2="5.2" stroke="#e2e8f0" stroke-width="1.4"/>
-              <line x1="36.5" y1="3.5" x2="36.5" y2="5.2" stroke="#e2e8f0" stroke-width="1.4"/>
-              <!-- Carroceria SUV elevada com teto longo, traseira alta e capô robusto -->
-              <path d="M8 24.5V14.5C8 12.8 9.0 11.4 10.2 10.2L13.2 6.2C14.1 5.1 15.4 4.5 16.8 4.5H39.5C41.5 4.5 43.3 5.5 44.4 7.2L49.2 13.5H63.5C66.2 13.5 68 15.5 68 18.2V24.5C68 26.0 66.8 27.2 65.2 27.2H60.8" fill="#38bdf8" stroke="#ffffff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
-              <!-- Base elevada (vão livre do solo de SUV) -->
-              <path d="M25.5 27.2H45.5" stroke="#ffffff" stroke-width="2.6" stroke-linecap="round"/>
-              <path d="M8 24.5C8 26.0 9.1 27.2 10.6 27.2H11.5" stroke="#ffffff" stroke-width="2.4" stroke-linecap="round"/>
-              <!-- Vinco do capô dianteiro -->
-              <path d="M50.2 15.8H62.5" stroke="rgba(255,255,255,0.58)" stroke-width="1.3" stroke-linecap="round"/>
-              <!-- 3 janelas laterais características de SUV (vigia traseira + porta traseira + dianteira) -->
-              <path d="M12.2 12.2L15.0 7.8H19.5V12.2H12.2Z" fill="#0f172a"/>
-              <rect x="21.8" y="7.8" width="9.2" height="4.4" rx="0.8" fill="#0f172a"/>
-              <path d="M33.3 7.8H39.5C40.5 7.8 41.4 8.3 42.0 9.1L44.5 12.2H33.3V7.8Z" fill="#0f172a"/>
-              <!-- Lanterna traseira vermelha alta de SUV -->
-              <rect x="7.4" y="14.5" width="3.6" height="5.2" rx="1" fill="#ef4444" stroke="#fca5a5" stroke-width="0.6"/>
-              <!-- Farol dianteiro afilado de SUV -->
-              <rect x="62.8" y="16.2" width="4.6" height="3.6" rx="1" fill="#facc15"/>
-              <!-- Rodas maiores de SUV com caixa de roda marcada -->
-              <circle cx="18.5" cy="28.5" r="6.8" fill="#0f172a" stroke="#ffffff" stroke-width="2.2"/>
-              <circle cx="18.5" cy="28.5" r="2.6" fill="#cbd5e1"/>
-              <circle cx="53.2" cy="28.5" r="6.8" fill="#0f172a" stroke="#ffffff" stroke-width="2.2"/>
-              <circle cx="53.2" cy="28.5" r="2.6" fill="#cbd5e1"/>
-            </svg>
-          </div>
-
-          <div class="track-base">
-            <div id="track-fill" class="track-fill" style="width: 0%;"></div>
-          </div>
-
-          <div id="bottom-stats-marker" class="bottom-stats-marker" style="left: 0%;">
-            <div class="bottom-stats-connector" aria-hidden="true"></div>
-            <div id="bottom-stats-pill" class="bottom-stats-pill">
-              <span id="stat-rem" class="stat-rem">2h38 / 197 km</span>
-              <span class="stat-rem-label">restantes</span>
-            </div>
-          </div>
-        </div>
-
-        <!-- Final -->
-        <div class="endpoint-node">
-          <div id="end-icon-pill" class="icon-pill"></div>
-          <span id="end-endpoint-label" class="endpoint-label">Goiânia-GO</span>
-        </div>
-      </div>
-
-      <div class="stats-grid">
-        <!-- Próximas 3 cidades -->
-        <div class="next-city-card">
-          <span class="next-city-caption">Próximas 3 cidades</span>
-          <div id="next-cities-list" class="next-cities-list">
-            <div class="next-city-row">
-              <span class="next-city-name">1. Samambaia (DF)</span>
-              <span class="next-city-dist-badge">15 km</span>
-            </div>
-            <div class="next-city-row secondary">
-              <span class="next-city-name">2. Santo Antônio do Descoberto (GO)</span>
-              <span class="next-city-dist-badge">33 km</span>
-            </div>
-            <div class="next-city-row secondary">
-              <span class="next-city-name">3. Alexânia (GO)</span>
-              <span class="next-city-dist-badge">66 km</span>
-            </div>
-          </div>
-        </div>
-
-        <!-- Velocímetro Real -->
-        <div class="speedometer-section">
-          <div class="speedo-box">
-            <svg class="speedo-svg" viewBox="0 0 240 156" xmlns="http://www.w3.org/2000/svg" aria-label="Velocímetro">
-              <defs>
-                <linearGradient id="speedoArcGrad" x1="25" y1="120" x2="215" y2="120" gradientUnits="userSpaceOnUse">
-                  <stop offset="0%" stop-color="#38bdf8"/>
-                  <stop offset="55%" stop-color="#4ade80"/>
-                  <stop offset="80%" stop-color="#facc15"/>
-                  <stop offset="100%" stop-color="#ef4444"/>
-                </linearGradient>
-              </defs>
-              <path d="M 32 152 A 94 94 0 1 1 208 152" fill="rgba(15, 23, 42, 0.65)" stroke="rgba(255,255,255,0.18)" stroke-width="2"/>
-              <path d="M 41.1 148.7 A 84 84 0 1 1 198.9 148.7" fill="none" stroke="rgba(255,255,255,0.14)" stroke-width="10" stroke-linecap="round"/>
-              <path d="M 41.1 148.7 A 84 84 0 1 1 198.9 148.7" fill="none" stroke="url(#speedoArcGrad)" stroke-width="10" stroke-linecap="round"/>
-              <g id="speedo-ticks"></g>
-              <!-- Marcador (setinha) da velocidade máxima alcançada -->
-              <g id="speedo-max-marker-group" aria-label="Velocidade máxima alcançada">
-                <polygon points="115.2,21.5 124.8,21.5 120,31.2" fill="#facc15" stroke="#0f172a" stroke-width="1.3" stroke-linejoin="round"/>
-                <line x1="120" y1="31.2" x2="120" y2="37.5" stroke="#facc15" stroke-width="1.8" stroke-linecap="round"/>
-              </g>
-              <g id="speedo-needle-group">
-                <polygon points="116,122 120,42 124,122" fill="#ef4444" stroke="#ffffff" stroke-width="1"/>
-                <circle cx="120" cy="120" r="11" fill="#0f172a" stroke="#38bdf8" stroke-width="3"/>
-                <circle cx="120" cy="120" r="4" fill="#ffffff"/>
-              </g>
-            </svg>
-            <div class="speedo-digital">
-              <div class="speedo-value-row">
-                <span id="speedo-kmh">0</span>
-                <span class="speedo-unit">km/h</span>
-              </div>
-            </div>
-          </div>
-          <div id="speedo-status">Ative o GPS para medir a velocidade real</div>
-        </div>
-      </div>
-    </div>
-  </div>
-</div>
-
-<script>
-const idaStops = [{"ordem": 1, "cidade": "Águas Claras (DF)", "minsToNext": 18, "distAcum": 0.0, "pctViagem": 0.0, "lat": -15.8347, "lon": -48.0267}, {"ordem": 2, "cidade": "Samambaia (DF)", "minsToNext": 14, "distAcum": 15.0, "pctViagem": 7.6, "lat": -15.8753, "lon": -48.0853}, {"ordem": 3, "cidade": "Santo Antônio do Descoberto (GO)", "minsToNext": 18, "distAcum": 33.0, "pctViagem": 16.8, "lat": -15.9417, "lon": -48.2611}, {"ordem": 4, "cidade": "Outlet Premium (Alexânia-GO)", "minsToNext": 5, "distAcum": 60.0, "pctViagem": 30.5, "lat": -16.0636, "lon": -48.4633}, {"ordem": 5, "cidade": "Alexânia (GO)", "minsToNext": 11, "distAcum": 66.0, "pctViagem": 33.5, "lat": -16.0825, "lon": -48.5072}, {"ordem": 6, "cidade": "Jerivá (Abadiânia-GO)", "minsToNext": 14, "distAcum": 82.0, "pctViagem": 41.6, "lat": -16.1436, "lon": -48.6228}, {"ordem": 7, "cidade": "Abadiânia (GO)", "minsToNext": 24, "distAcum": 103.0, "pctViagem": 52.3, "lat": -16.2044, "lon": -48.7072}, {"ordem": 8, "cidade": "Anápolis (GO)", "minsToNext": 22, "distAcum": 141.0, "pctViagem": 71.6, "lat": -16.3281, "lon": -48.9531}, {"ordem": 9, "cidade": "Terezópolis de Goiás (GO)", "minsToNext": 14, "distAcum": 171.0, "pctViagem": 86.8, "lat": -16.4694, "lon": -49.0972}, {"ordem": 10, "cidade": "Goianápolis (GO)", "minsToNext": 16, "distAcum": 181.0, "pctViagem": 91.9, "lat": -16.5106, "lon": -49.0247}, {"ordem": 11, "cidade": "Goiânia (GO)", "minsToNext": 0, "distAcum": 197.0, "pctViagem": 100.0, "lat": -16.6869, "lon": -49.2648}];
-
-const GPS_TRIGGER_RADIUS_KM = 12.0;
-const TOTAL_DIST_KM = idaStops[idaStops.length - 1].distAcum;
-
-const voltaStops = (() => {
-  const n = idaStops.length;
-  return idaStops.slice().reverse().map((s, k) => {
-    const origIdx = n - 1 - k;
-    const distAcum = Number((TOTAL_DIST_KM - s.distAcum).toFixed(1));
-    const pctViagem = k === 0 ? 0.0 : (k === n - 1 ? 100.0 : Number(((distAcum / TOTAL_DIST_KM) * 100).toFixed(1)));
-    const minsToNext = k < n - 1 ? idaStops[origIdx - 1].minsToNext : 0;
-    return {
-      ordem: k + 1,
-      cidade: s.cidade,
-      minsToNext,
-      distAcum,
-      pctViagem,
-      lat: s.lat,
-      lon: s.lon
-    };
-  });
-})();
-
-const HOUSE_ICON_SVG = `<svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Águas Claras (DF)">
-  <path d="M8 30L32 10L56 30" stroke="#1f4e78" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
-  <path d="M14 27L32 12L50 27V54H14V27Z" fill="#dbeafe" stroke="#1f4e78" stroke-width="3.5" stroke-linejoin="round"/>
-  <rect x="27" y="37" width="10" height="17" rx="1.5" fill="#1f4e78"/>
-  <rect x="19" y="33" width="6" height="6" rx="1" fill="#ffffff" stroke="#1f4e78" stroke-width="2"/>
-  <rect x="39" y="33" width="6" height="6" rx="1" fill="#ffffff" stroke="#1f4e78" stroke-width="2"/>
-</svg>`;
-
-const PALM_ICON_SVG = `<svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Goiânia (GO)">
-  <rect x="10" y="24" width="14" height="32" rx="2" fill="#bae6fd" stroke="#1f4e78" stroke-width="3"/>
-  <rect x="26" y="12" width="16" height="44" rx="2" fill="#dbeafe" stroke="#1f4e78" stroke-width="3"/>
-  <rect x="44" y="28" width="10" height="28" rx="2" fill="#93c5fd" stroke="#1f4e78" stroke-width="3"/>
-  <line x1="31" y1="19" x2="37" y2="19" stroke="#1f4e78" stroke-width="2.5" stroke-linecap="round"/>
-  <line x1="31" y1="26" x2="37" y2="26" stroke="#1f4e78" stroke-width="2.5" stroke-linecap="round"/>
-  <line x1="31" y1="33" x2="37" y2="33" stroke="#1f4e78" stroke-width="2.5" stroke-linecap="round"/>
-  <line x1="15" y1="31" x2="19" y2="31" stroke="#1f4e78" stroke-width="2.5" stroke-linecap="round"/>
-  <line x1="15" y1="38" x2="19" y2="38" stroke="#1f4e78" stroke-width="2.5" stroke-linecap="round"/>
-  <path d="M6 56H58" stroke="#16a34a" stroke-width="4" stroke-linecap="round"/>
-</svg>`;
-
-const safeStorage = {
-  _mem: {},
-  get(k) {
-    try {
-      const val = window.localStorage.getItem(k);
-      if (val !== null) return val;
-    } catch (e) {}
-    try {
-      const match = document.cookie.match(new RegExp("(?:^|; )" + k.replace(/[.*+?^${}()|[\]\\]/g, "\\$&") + "=([^;]*)"));
-      if (match) return decodeURIComponent(match[1]);
-    } catch (e) {}
-    return this._mem[k] ?? null;
-  },
-  set(k, v) {
-    this._mem[k] = v;
-    try { window.localStorage.setItem(k, v); } catch (e) {}
-    try {
-      document.cookie = `${k}=${encodeURIComponent(v)}; max-age=31536000; path=/; SameSite=Lax`;
-    } catch (e) {}
-  }
-};
-
-let direction = safeStorage.get("goiania_gps_direction") === "volta" ? "volta" : "ida";
-let stops = direction === "volta" ? voltaStops : idaStops;
-
-function loadDirectionState(dir) {
-  const prefix = dir === "volta" ? "goiania_gps_volta_" : "goiania_gps_";
-  const dep = safeStorage.get(prefix + "startDeparture") || "05:00";
-  let manuals = {};
-  try { manuals = JSON.parse(safeStorage.get(prefix + "manualDepartures") || "{}"); } catch (e) { manuals = {}; }
-  let passed = parseInt(safeStorage.get(prefix + "passedUpToIndex") || "-1", 10);
-  if (isNaN(passed)) passed = -1;
-  let maxSpd = parseInt(safeStorage.get(prefix + "maxSpeedKmh") || "0", 10);
-  if (isNaN(maxSpd) || maxSpd < 0) maxSpd = 0;
-  return { dep, manuals, passed, maxSpd };
-}
-
-let { dep: startDeparture, manuals: manualDepartures, passed: passedUpToIndex, maxSpd: maxSpeedKmh } = loadDirectionState(direction);
-let watchId = null;
-let prevGpsFix = null;
-const SPEEDO_MAX_KMH = 180;
-
-function applyDirectionUI() {
-  stops = direction === "volta" ? voltaStops : idaStops;
-  const isVolta = direction === "volta";
-
-  const titleEl = document.getElementById("route-title");
-  if (titleEl) {
-    titleEl.textContent = isVolta ? "Goiânia (GO) → Águas Claras (DF)" : "Águas Claras (DF) → Goiânia (GO)";
-  }
-
-  const sw = document.getElementById("dir-switch");
-  const optIda = document.getElementById("dir-opt-ida");
-  const optVolta = document.getElementById("dir-opt-volta");
-  if (sw) sw.setAttribute("aria-checked", isVolta ? "true" : "false");
-  if (optIda) optIda.classList.toggle("active", !isVolta);
-  if (optVolta) {
-    optVolta.classList.toggle("active", isVolta);
-    optVolta.classList.toggle("volta", isVolta);
-  }
-
-  const startIcon = document.getElementById("start-icon-pill");
-  const startLabel = document.getElementById("start-endpoint-label");
-  const endIcon = document.getElementById("end-icon-pill");
-  const endLabel = document.getElementById("end-endpoint-label");
-  if (startIcon && endIcon && startLabel && endLabel) {
-    startIcon.innerHTML = HOUSE_ICON_SVG;
-    startLabel.innerHTML = "&nbsp;";
-    endIcon.innerHTML = PALM_ICON_SVG;
-    endLabel.textContent = "Goiânia-GO";
-  }
-
-  const carSvg = document.getElementById("car-svg");
-  if (carSvg) {
-    carSvg.style.transform = isVolta ? "translateX(-18.1px) scaleX(-1)" : "translateX(18.1px) scaleX(1)";
-  }
-}
-
-function toggleDirection() {
-  saveState();
-  direction = direction === "ida" ? "volta" : "ida";
-  safeStorage.set("goiania_gps_direction", direction);
-  const loaded = loadDirectionState(direction);
-  startDeparture = loaded.dep;
-  manualDepartures = loaded.manuals;
-  passedUpToIndex = loaded.passed;
-  maxSpeedKmh = loaded.maxSpd;
-  applyDirectionUI();
-  syncMaxSpeedMarkerUI();
-  renderTable();
-}
-
-function initSpeedometerDial() {
-  const ticksGroup = document.getElementById("speedo-ticks");
-  if (!ticksGroup || ticksGroup.childNodes.length > 0) return;
-
-  const cx = 120, cy = 120, startDeg = -110, endDeg = 110, totalDeg = endDeg - startDeg;
-  for (let spd = 0; spd <= SPEEDO_MAX_KMH; spd += 10) {
-    const ratio = spd / SPEEDO_MAX_KMH;
-    const deg = startDeg + ratio * totalDeg;
-    const rad = (deg - 90) * Math.PI / 180;
-    const isMajor = (spd % 20 === 0);
-
-    const rOuter = 77, rInner = isMajor ? 66 : 71;
-    const line = document.createElementNS("http://www.w3.org/2000/svg", "line");
-    line.setAttribute("x1", (cx + rInner * Math.cos(rad)).toFixed(1));
-    line.setAttribute("y1", (cy + rInner * Math.sin(rad)).toFixed(1));
-    line.setAttribute("x2", (cx + rOuter * Math.cos(rad)).toFixed(1));
-    line.setAttribute("y2", (cy + rOuter * Math.sin(rad)).toFixed(1));
-    line.setAttribute("stroke", isMajor ? "#ffffff" : "rgba(255,255,255,0.55)");
-    line.setAttribute("stroke-width", isMajor ? "2.2" : "1.3");
-    line.setAttribute("stroke-linecap", "round");
-    ticksGroup.appendChild(line);
-
-    if (isMajor) {
-      const rText = 54;
-      const txt = document.createElementNS("http://www.w3.org/2000/svg", "text");
-      txt.setAttribute("x", (cx + rText * Math.cos(rad)).toFixed(1));
-      txt.setAttribute("y", (cy + rText * Math.sin(rad) + 3.5).toFixed(1));
-      txt.setAttribute("text-anchor", "middle");
-      txt.setAttribute("fill", spd >= 120 ? "#fca5a5" : "#e2e8f0");
-      txt.setAttribute("font-size", "9.5");
-      txt.setAttribute("font-weight", "800");
-      txt.textContent = String(spd);
-      ticksGroup.appendChild(txt);
-    }
-  }
-}
-
-function setCarMovingState(isMoving) {
-  const carSvg = document.getElementById("car-svg");
-  if (carSvg) {
-    carSvg.classList.toggle("driving", isMoving);
-  }
-}
-
-function syncMaxSpeedMarkerUI() {
-  const safeMax = Math.max(0, Math.round(maxSpeedKmh || 0));
-
-  const maxMarker = document.getElementById("speedo-max-marker-group");
-  if (maxMarker) {
-    const clampedMax = Math.min(SPEEDO_MAX_KMH, safeMax);
-    const maxAngle = -110 + (clampedMax / SPEEDO_MAX_KMH) * 220;
-    maxMarker.style.transform = `rotate(${maxAngle.toFixed(1)}deg)`;
-    maxMarker.classList.toggle("visible", safeMax > 0);
-  }
-}
-
-function updateSpeedometerUI(kmh, statusMsg) {
-  const safeKmh = Math.max(0, Math.round(kmh || 0));
-  const kmhEl = document.getElementById("speedo-kmh");
-  if (kmhEl) kmhEl.textContent = String(safeKmh);
-
-  const clamped = Math.min(SPEEDO_MAX_KMH, safeKmh);
-  const angle = -110 + (clamped / SPEEDO_MAX_KMH) * 220;
-  const needle = document.getElementById("speedo-needle-group");
-  if (needle) needle.style.transform = `rotate(${angle.toFixed(1)}deg)`;
-
-  if (safeKmh > maxSpeedKmh) {
-    maxSpeedKmh = safeKmh;
-    saveState();
-  }
-  syncMaxSpeedMarkerUI();
-
-  setCarMovingState(safeKmh >= 3);
-
-  if (statusMsg !== undefined) {
-    const stEl = document.getElementById("speedo-status");
-    if (stEl) stEl.textContent = statusMsg;
-  }
-}
-
-function clampStatsBadgesInsideCard() {
-  const card = document.querySelector(".journey-card");
-  if (!card) return;
-  const cardRect = card.getBoundingClientRect();
-  if (cardRect.width <= 0) return;
-
-  const pad = 10;
-  const minLeft = cardRect.left + pad;
-  const maxRight = cardRect.right - pad;
-
-  [document.getElementById("city-tag"), document.getElementById("bottom-stats-pill")].forEach(el => {
-    if (!el) return;
-    el.style.transform = "translateX(0px)";
-    const rect = el.getBoundingClientRect();
-    let shift = 0;
-    if (rect.left < minLeft) {
-      shift = minLeft - rect.left;
-    } else if (rect.right > maxRight) {
-      shift = maxRight - rect.right;
-    }
-    if (shift !== 0) {
-      el.style.transform = `translateX(${shift.toFixed(1)}px)`;
-    }
-  });
-}
-
-window.addEventListener("resize", clampStatsBadgesInsideCard);
-
-function openEstatistica(e) {
-  if (e) e.preventDefault();
-  document.getElementById("page-roteiro").style.display = "none";
-  document.getElementById("page-estatistica").style.display = "flex";
-  const tabRot = document.getElementById("tab-roteiro");
-  const tabEst = document.getElementById("tab-estatistica");
-  if (tabRot) { tabRot.classList.remove("active"); tabRot.setAttribute("aria-selected", "false"); }
-  if (tabEst) { tabEst.classList.add("active"); tabEst.setAttribute("aria-selected", "true"); }
-  updateProgressGraphic();
-  window.scrollTo(0, 0);
-}
-
-function openRoteiro(e) {
-  if (e) e.preventDefault();
-  document.getElementById("page-estatistica").style.display = "none";
-  document.getElementById("page-roteiro").style.display = "block";
-  const tabRot = document.getElementById("tab-roteiro");
-  const tabEst = document.getElementById("tab-estatistica");
-  if (tabEst) { tabEst.classList.remove("active"); tabEst.setAttribute("aria-selected", "false"); }
-  if (tabRot) { tabRot.classList.add("active"); tabRot.setAttribute("aria-selected", "true"); }
-  window.scrollTo(0, 0);
-}
-
-function formatRemainingHours(totalMins) {
-  const h = Math.floor(totalMins / 60);
-  const m = totalMins % 60;
-  return h + "h" + String(m).padStart(2, "0");
-}
-
-function formatKmInt(km) {
-  return Math.round(km).toLocaleString("pt-BR") + " km";
-}
-
-function updateProgressGraphic(liveUserCoords) {
-  const activeIdx = (passedUpToIndex >= 0 && passedUpToIndex < stops.length) ? passedUpToIndex : 0;
-  const currentStop = stops[activeIdx];
-  const pct = currentStop.pctViagem;
-
-  const remKm = Math.max(0, TOTAL_DIST_KM - currentStop.distAcum);
-  let remMins = 0;
-  for (let i = activeIdx; i < stops.length - 1; i++) remMins += stops[i].minsToNext;
-
-  const clampedPct = Math.max(0, Math.min(100, pct));
-  const isVolta = direction === "volta";
-  const visualLeftPct = isVolta ? (100 - clampedPct) : clampedPct;
-  const trackFillEl = document.getElementById("track-fill");
-  if (isVolta) {
-    trackFillEl.style.left = "auto";
-    trackFillEl.style.right = "0";
-    trackFillEl.style.background = "linear-gradient(270deg, #38bdf8 0%, #4ade80 100%)";
-  } else {
-    trackFillEl.style.right = "auto";
-    trackFillEl.style.left = "0";
-    trackFillEl.style.background = "linear-gradient(90deg, #38bdf8 0%, #4ade80 100%)";
-  }
-  trackFillEl.style.width = clampedPct + "%";
-  document.getElementById("car-marker").style.left = visualLeftPct + "%";
-  document.getElementById("bottom-stats-marker").style.left = visualLeftPct + "%";
-
-  document.getElementById("car-city-name").textContent = currentStop.cidade;
-  document.getElementById("car-city-pct").textContent = formatPct(clampedPct);
-  document.getElementById("stat-rem").textContent = `${formatRemainingHours(remMins)} / ${formatKmInt(remKm)}`;
-
-  requestAnimationFrame(clampStatsBadgesInsideCard);
-
-  const nextCitiesListEl = document.getElementById("next-cities-list");
-  if (nextCitiesListEl) {
-    if (activeIdx >= stops.length - 1) {
-      nextCitiesListEl.innerHTML = `
-        <div class="next-city-row">
-          <span class="next-city-name">Destino final alcançado</span>
-          <span class="next-city-dist-badge">0 km</span>
-        </div>`;
-    } else {
-      const nextStop1 = stops[activeIdx + 1];
-      let distToFirstKm = Math.max(0, nextStop1.distAcum - currentStop.distAcum);
-      if (liveUserCoords && typeof liveUserCoords.lat === "number" && typeof liveUserCoords.lon === "number") {
-        const straightKm = haversineKm(liveUserCoords.lat, liveUserCoords.lon, nextStop1.lat, nextStop1.lon);
-        const legRoadKm = Math.max(0, nextStop1.distAcum - currentStop.distAcum);
-        const legStraightKm = haversineKm(currentStop.lat, currentStop.lon, nextStop1.lat, nextStop1.lon);
-        const factor = legStraightKm > 1 ? Math.min(1.5, Math.max(1.0, legRoadKm / legStraightKm)) : 1.15;
-        distToFirstKm = straightKm * factor;
-      }
-
-      const rowsHtml = [];
-      for (let offset = 1; offset <= 3; offset++) {
-        const targetIdx = activeIdx + offset;
-        if (targetIdx >= stops.length) break;
-        const targetStop = stops[targetIdx];
-        const distKm = distToFirstKm + Math.max(0, targetStop.distAcum - nextStop1.distAcum);
-        const kmFormatted = distKm < 10
-          ? distKm.toFixed(1).replace(".", ",") + " km"
-          : Math.round(distKm).toLocaleString("pt-BR") + " km";
-        const rowClass = offset === 1 ? "next-city-row" : "next-city-row secondary";
-        rowsHtml.push(`
-          <div class="${rowClass}">
-            <span class="next-city-name">${offset}. ${targetStop.cidade}</span>
-            <span class="next-city-dist-badge">${kmFormatted}</span>
-          </div>`);
-      }
-      nextCitiesListEl.innerHTML = rowsHtml.join("");
-    }
-  }
-}
-
-function saveState() {
-  const prefix = direction === "volta" ? "goiania_gps_volta_" : "goiania_gps_";
-  safeStorage.set("goiania_gps_direction", direction);
-  safeStorage.set(prefix + "startDeparture", startDeparture);
-  safeStorage.set(prefix + "manualDepartures", JSON.stringify(manualDepartures));
-  safeStorage.set(prefix + "passedUpToIndex", String(passedUpToIndex));
-  safeStorage.set(prefix + "maxSpeedKmh", String(maxSpeedKmh));
-}
-
-function haversineKm(lat1, lon1, lat2, lon2) {
-  const toRad = deg => deg * Math.PI / 180;
-  const R = 6371;
-  const dLat = toRad(lat2 - lat1);
-  const dLon = toRad(lon2 - lon1);
-  const a = Math.sin(dLat / 2) * Math.sin(dLat / 2) +
-            Math.cos(toRad(lat1)) * Math.cos(toRad(lat2)) *
-            Math.sin(dLon / 2) * Math.sin(dLon / 2);
-  return R * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
-}
-
-function setGpsBanner(msg, type) {
-  const banner = document.getElementById("gps-banner");
-  if (!msg) { banner.style.display = "none"; return; }
-  banner.textContent = msg;
-  banner.className = "gps-banner" + (type ? " " + type : "");
-  banner.style.display = "block";
-}
-
-function toggleGPS() {
-  const btn = document.getElementById("btn-gps");
-  if (watchId !== null) {
-    navigator.geolocation.clearWatch(watchId);
-    watchId = null;
-    prevGpsFix = null;
-    btn.textContent = "Ativar GPS";
-    btn.classList.remove("active");
-    setGpsBanner("Monitoramento GPS pausado.", "");
-    updateSpeedometerUI(0, "Monitoramento GPS pausado");
-    return;
-  }
-  if (!("geolocation" in navigator)) {
-    setGpsBanner("Este navegador não suporta geolocalização.", "error");
-    return;
-  }
-  btn.textContent = "GPS Ativo";
-  btn.classList.add("active");
-  setGpsBanner("Obtendo sinal de GPS...", "");
-  updateSpeedometerUI(0, "Aguardando sinal de satélite GPS...");
-
-  watchId = navigator.geolocation.watchPosition(
-    onGpsSuccess,
-    onGpsError,
-    { enableHighAccuracy: true, maximumAge: 5000, timeout: 15000 }
-  );
-}
-
-function onGpsSuccess(position) {
-  const userLat = position.coords.latitude;
-  const userLon = position.coords.longitude;
-  const accuracy = Math.round(position.coords.accuracy);
-  const nowTs = position.timestamp || Date.now();
-
-  let speedKmh = 0;
-  if (typeof position.coords.speed === "number" && !isNaN(position.coords.speed) && position.coords.speed >= 0) {
-    speedKmh = position.coords.speed * 3.6;
-  } else if (prevGpsFix && nowTs > prevGpsFix.ts) {
-    const dtHours = (nowTs - prevGpsFix.ts) / 3600000;
-    const distDeltaKm = haversineKm(prevGpsFix.lat, prevGpsFix.lon, userLat, userLon);
-    if (dtHours > 0 && distDeltaKm > 0.003) speedKmh = distDeltaKm / dtHours;
-  }
-  prevGpsFix = { lat: userLat, lon: userLon, ts: nowTs };
-  if (speedKmh < 2.5) speedKmh = 0;
-  updateSpeedometerUI(speedKmh, `Velocidade real via GPS (precisão ±${accuracy}m)`);
-
-  let highestMatchedIdx = -1, nearestIdx = 0, nearestDist = Infinity;
-  stops.forEach((stop, idx) => {
-    const dist = haversineKm(userLat, userLon, stop.lat, stop.lon);
-    if (dist < nearestDist) { nearestDist = dist; nearestIdx = idx; }
-    if (dist <= GPS_TRIGGER_RADIUS_KM && idx > highestMatchedIdx) highestMatchedIdx = idx;
-  });
-
-  let updated = false;
-  if (highestMatchedIdx > passedUpToIndex) {
-    passedUpToIndex = highestMatchedIdx;
-    saveState();
-    renderTable();
-    updated = true;
-  }
-  updateProgressGraphic({ lat: userLat, lon: userLon });
-
-  const nearestStop = stops[nearestIdx];
-  const distStr = nearestDist.toFixed(1).replace(".", ",");
-  setGpsBanner(
-    `${updated ? "Progresso atualizado! " : ""}GPS ativo (±${accuracy}m) • Mais próximo: ${nearestStop.cidade} (${distStr} km)`,
-    "ok"
-  );
-}
-
-function onGpsError(err) {
-  const btn = document.getElementById("btn-gps");
-  if (watchId !== null) { navigator.geolocation.clearWatch(watchId); watchId = null; }
-  btn.textContent = "Ativar GPS";
-  btn.classList.remove("active");
-
-  let reason = "Não foi possível obter a localização.";
-  if (err.code === 1) {
-    reason = "O Safari bloqueia GPS em arquivo local (file://). Hospede em HTTPS ou toque na cidade na tabela para marcar manualmente.";
-  } else if (err.code === 2) {
-    reason = "Sinal de GPS indisponível no momento.";
-  } else if (err.code === 3) {
-    reason = "Tempo esgotado ao buscar sinal de GPS.";
-  }
-  setGpsBanner(reason, "error");
-  updateSpeedometerUI(0, "GPS indisponível no momento");
-}
-
-function timeToMinutes(tStr) {
-  if (!tStr || !tStr.includes(":")) return 300;
-  const [h, m] = tStr.split(":").map(Number);
-  return (h * 60 + m) % 1440;
-}
-
-function minutesToTime(totalMins) {
-  const wrapped = ((totalMins % 1440) + 1440) % 1440;
-  return String(Math.floor(wrapped / 60)).padStart(2, "0") + ":" + String(wrapped % 60).padStart(2, "0");
-}
-
-function formatDuration(totalMins) {
-  return String(Math.floor(totalMins / 60)).padStart(2, "0") + ":" + String(totalMins % 60).padStart(2, "0");
-}
-
-function formatPct(val) {
-  return val.toFixed(1).replace(".", ",") + "%";
-}
-
-function renderTable() {
-  const tbody = document.getElementById("route-body");
-  tbody.innerHTML = "";
-
-  const statusEl = document.getElementById("status-text");
-  if (passedUpToIndex >= 0) {
-    statusEl.textContent = `${passedUpToIndex + 1} de ${stops.length} (${formatPct(stops[passedUpToIndex].pctViagem)})`;
-  } else {
-    statusEl.textContent = `0 de ${stops.length} (0,0%)`;
-  }
-
-  let currentArrivalMins = null, accumulatedDurationMins = 0;
-
-  stops.forEach((stop, idx) => {
-    const tr = document.createElement("tr");
-    if (idx === 0 || idx === stops.length - 1) tr.classList.add("endpoint");
-    if (idx <= passedUpToIndex) tr.classList.add("passed");
-    if (idx === passedUpToIndex) tr.classList.add("last-passed");
-
-    const isStart = (idx === 0);
-    const isIntermediateManual = (!isStart && manualDepartures[idx] !== undefined);
-    if (isIntermediateManual) accumulatedDurationMins = 0;
-
-    let depMins = null;
-    if (idx < stops.length - 1) {
-      if (isStart) depMins = timeToMinutes(startDeparture);
-      else if (isIntermediateManual) depMins = timeToMinutes(manualDepartures[idx]);
-      else depMins = currentArrivalMins;
-    }
-
-    let nextArrMins = null;
-    if (idx < stops.length - 1 && depMins !== null) {
-      nextArrMins = (depMins + stop.minsToNext) % 1440;
-      currentArrivalMins = nextArrMins;
-    }
-
-    let durationDisplay = "";
-    if (isStart) durationDisplay = `<span class="dash">-</span>`;
-    else if (isIntermediateManual) durationDisplay = `<span class="dur-badge reset-point">00:00</span>`;
-    else durationDisplay = `<span class="dur-badge">${formatDuration(accumulatedDurationMins)}</span>`;
-
-    if (idx < stops.length - 1) accumulatedDurationMins += stop.minsToNext;
-
-    const depStr = depMins !== null ? minutesToTime(depMins) : "";
-    const arrStr = nextArrMins !== null ? minutesToTime(nextArrMins) : "-";
-    const highlightInput = isStart || isIntermediateManual;
-    const ordemLabel = idx <= passedUpToIndex ? `<span class="check-icon">✓</span>` : stop.ordem;
-
-    tr.innerHTML = `
-      <td class="ordem" onclick="toggleCityPassed(${idx})" style="cursor:pointer;">${ordemLabel}</td>
-      <td class="cidade" onclick="toggleCityPassed(${idx})" style="cursor:pointer;">${stop.cidade}</td>
-      <td class="pct"><span class="pct-badge">${formatPct(stop.pctViagem)}</span></td>
-      <td class="saida">
-        ${idx < stops.length - 1
-          ? `<input type="time" value="${depStr}" class="${highlightInput ? 'manual' : ''}" onchange="onDepartureChange(${idx}, this.value)">`
-          : `<span class="dash">-</span>`}
-      </td>
-      <td class="chegada">${arrStr}</td>
-      <td class="duracao">${durationDisplay}</td>`;
-    tbody.appendChild(tr);
-  });
-
-  updateProgressGraphic();
-}
-
-function onDepartureChange(idx, newValue) {
-  if (idx === 0) startDeparture = newValue || "05:00";
-  else if (!newValue) delete manualDepartures[idx];
-  else manualDepartures[idx] = newValue;
-  saveState();
-  renderTable();
-}
-
-function toggleCityPassed(idx) {
-  passedUpToIndex = (passedUpToIndex === idx) ? idx - 1 : idx;
-  saveState();
-  renderTable();
-}
-
-function resetAll() {
-  startDeparture = "05:00";
-  manualDepartures = {};
-  passedUpToIndex = -1;
-  maxSpeedKmh = 0;
-  saveState();
-  syncMaxSpeedMarkerUI();
-  renderTable();
-  updateProgressGraphic();
-}
-
-window.addEventListener("visibilitychange", () => { if (document.visibilityState === "hidden") saveState(); });
-window.addEventListener("pagehide", saveState);
-
-function updateCarHeadlightByTime() {
-  const carSvg = document.getElementById("car-svg");
-  if (!carSvg) return;
-  const now = new Date();
-  const minsOfDay = now.getHours() * 60 + now.getMinutes();
-  // Ao anoitecer / período noturno: das 18:00 (1080 min) até 05:59 (359 min)
-  const isDuskOrNight = (minsOfDay >= 18 * 60 || minsOfDay < 6 * 60);
-  carSvg.classList.toggle("night-mode", isDuskOrNight);
-}
-
-initSpeedometerDial();
-syncMaxSpeedMarkerUI();
-applyDirectionUI();
-updateCarHeadlightByTime();
-setInterval(updateCarHeadlightByTime, 30000);
-renderTable();
-toggleGPS();
-</script>
-</body>
-</html>
+      <span id
