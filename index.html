@@ -1051,7 +1051,7 @@
   <div class="header-inner">
     <div class="header-info">
       <h1 id="route-title">Águas Claras (DF) → Goiânia (GO)</h1>
-      <p>210 km • 9 paradas/referências • Viagem estimada (~2h44)</p>
+      <p>210 km • 17 paradas/referências • Viagem estimada (~3h01)</p>
     </div>
     <div class="segmented-tabs" role="tablist" aria-label="Alternar visualização">
       <button type="button" id="tab-roteiro" class="seg-tab active" role="tab" aria-selected="true" onclick="openRoteiro(event)">Roteiro</button>
@@ -1064,7 +1064,7 @@
 <div id="page-roteiro">
   <div class="page-container">
     <div class="toolbar">
-      <span id="status-text">0 de 9 (0,0%)</span>
+      <span id="status-text">0 de 17 (0,0%)</span>
       <div class="toolbar-actions">
         <div id="dir-switch" class="dir-switch" role="switch" aria-checked="false" aria-label="Sentido da viagem: Ida ou Volta" onclick="toggleDirection()">
           <span id="dir-opt-ida" class="dir-opt active">Ida</span>
@@ -1162,7 +1162,7 @@
           <div id="bottom-stats-marker" class="bottom-stats-marker" style="left: 0%;">
             <div class="bottom-stats-connector" aria-hidden="true"></div>
             <div id="bottom-stats-pill" class="bottom-stats-pill">
-              <span id="stat-rem" class="stat-rem">2h44 / 210 km</span>
+              <span id="stat-rem" class="stat-rem">3h01 / 210 km</span>
               <span class="stat-rem-label">restantes</span>
             </div>
           </div>
@@ -1273,7 +1273,7 @@ const GPS_TRIGGER_RADIUS_KM = 4.0;
 const PARDAL_STATES = ["DF", "GO"];
 const PARDAL_RAW_BASE = "https://raw.githubusercontent.com/Murkiriel/pardal/main/estados";
 
-const idaStops = [{"ordem": 1, "cidade": "Águas Claras (DF)", "minsToNext": 12, "distAcum": 0.0, "pctViagem": 0.0, "lat": -15.8348, "lon": -48.0268}, {"ordem": 2, "cidade": "Taguatinga (DF)", "minsToNext": 22, "distAcum": 6.5, "pctViagem": 3.1, "lat": -15.8333, "lon": -48.0564}, {"ordem": 3, "cidade": "Santo Antônio do Descoberto / Eng. das Lajes (GO)", "minsToNext": 22, "distAcum": 38.0, "pctViagem": 18.1, "lat": -15.962, "lon": -48.268}, {"ordem": 4, "cidade": "Outlet Premium Brasília / Jerivá (GO)", "minsToNext": 14, "distAcum": 70.0, "pctViagem": 33.3, "lat": -16.0532, "lon": -48.4312}, {"ordem": 5, "cidade": "Alexânia (GO)", "minsToNext": 22, "distAcum": 86.0, "pctViagem": 41.0, "lat": -16.0825, "lon": -48.5072}, {"ordem": 6, "cidade": "Abadiânia (GO)", "minsToNext": 28, "distAcum": 116.0, "pctViagem": 55.2, "lat": -16.2039, "lon": -48.7069}, {"ordem": 7, "cidade": "Anápolis (GO)", "minsToNext": 20, "distAcum": 153.0, "pctViagem": 72.9, "lat": -16.3281, "lon": -48.9531}, {"ordem": 8, "cidade": "Terezópolis de Goiás (GO)", "minsToNext": 24, "distAcum": 182.0, "pctViagem": 86.7, "lat": -16.4631, "lon": -49.0964}, {"ordem": 9, "cidade": "Goiânia (GO)", "minsToNext": 0, "distAcum": 210.0, "pctViagem": 100.0, "lat": -16.6869, "lon": -49.2648}];
+const idaStops = [{"ordem": 1, "cidade": "Águas Claras (DF)", "minsToNext": 6, "distAcum": 0.0, "lat": -15.8348, "lon": -48.0268, "pctViagem": 0.0}, {"ordem": 2, "cidade": "Taguatinga (DF)", "minsToNext": 8, "distAcum": 6.5, "lat": -15.8333, "lon": -48.0564, "pctViagem": 3.1}, {"ordem": 3, "cidade": "Samambaia (DF)", "minsToNext": 8, "distAcum": 13.5, "lat": -15.8758, "lon": -48.0965, "pctViagem": 6.4}, {"ordem": 4, "cidade": "Recanto das Emas (DF)", "minsToNext": 9, "distAcum": 21.0, "lat": -15.9045, "lon": -48.0605, "pctViagem": 10.0}, {"ordem": 5, "cidade": "Engenho das Lajes / Divisa DF-GO", "minsToNext": 11, "distAcum": 31.5, "lat": -15.962, "lon": -48.268, "pctViagem": 15.0}, {"ordem": 6, "cidade": "Santo Antônio do Descoberto (GO)", "minsToNext": 12, "distAcum": 44.0, "lat": -15.9436, "lon": -48.2614, "pctViagem": 21.0}, {"ordem": 7, "cidade": "Entroncamento GO-060 / Edilândia (GO)", "minsToNext": 12, "distAcum": 58.0, "lat": -16.012, "lon": -48.368, "pctViagem": 27.6}, {"ordem": 8, "cidade": "Outlet Premium Brasília / Jerivá (GO)", "minsToNext": 13, "distAcum": 70.0, "lat": -16.0532, "lon": -48.4312, "pctViagem": 33.3}, {"ordem": 9, "cidade": "Alexânia (GO)", "minsToNext": 14, "distAcum": 86.0, "lat": -16.0825, "lon": -48.5072, "pctViagem": 41.0}, {"ordem": 10, "cidade": "Olhos D'Água (GO)", "minsToNext": 11, "distAcum": 102.0, "lat": -16.143, "lon": -48.618, "pctViagem": 48.6}, {"ordem": 11, "cidade": "Abadiânia (GO)", "minsToNext": 15, "distAcum": 116.0, "lat": -16.2039, "lon": -48.7069, "pctViagem": 55.2}, {"ordem": 12, "cidade": "Interlândia (GO)", "minsToNext": 14, "distAcum": 136.0, "lat": -16.265, "lon": -48.842, "pctViagem": 64.8}, {"ordem": 13, "cidade": "Anápolis (GO)", "minsToNext": 12, "distAcum": 153.0, "lat": -16.3281, "lon": -48.9531, "pctViagem": 72.9}, {"ordem": 14, "cidade": "DAIA / Distrito Agroindustrial (GO)", "minsToNext": 12, "distAcum": 166.0, "lat": -16.398, "lon": -49.012, "pctViagem": 79.0}, {"ordem": 15, "cidade": "Terezópolis de Goiás (GO)", "minsToNext": 11, "distAcum": 182.0, "lat": -16.4631, "lon": -49.0964, "pctViagem": 86.7}, {"ordem": 16, "cidade": "Goianápolis (GO)", "minsToNext": 13, "distAcum": 195.0, "lat": -16.5117, "lon": -49.0242, "pctViagem": 92.9}, {"ordem": 17, "cidade": "Goiânia (GO)", "minsToNext": 0, "distAcum": 210.0, "lat": -16.6869, "lon": -49.2648, "pctViagem": 100.0}];
 
 let idaRadars = [];
 let radarSyncStatus = "Sincronizando Murkiriel/pardal...";
