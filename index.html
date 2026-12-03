@@ -48,9 +48,6 @@
     padding-bottom: 24px;
   }
 
-  /* =========================================================
-     PÁGINA 1: ROTEIRO (RESPONSIVO CELULAR / TABLET / DESKTOP)
-     ========================================================= */
   .page-container {
     width: 100%;
     max-width: 920px;
@@ -180,17 +177,6 @@
     white-space: nowrap;
   }
   .btn-gps.active { background: var(--gps-active); }
-  .btn-reset {
-    background: #edf2f7;
-    color: var(--primary);
-    border: 1px solid #cbd5e0;
-    border-radius: 6px;
-    padding: 5px 8px;
-    font-size: 11px;
-    font-weight: 600;
-    cursor: pointer;
-    white-space: nowrap;
-  }
   .gps-banner {
     display: none;
     padding: 5px 12px;
@@ -351,13 +337,8 @@
     cursor: pointer;
     box-shadow: 0 1px 3px rgba(0, 0, 0, 0.06);
   }
-  .btn-reset-bottom:active {
-    background: #e2e8f0;
-  }
+  .btn-reset-bottom:active { background: #e2e8f0; }
 
-  /* =========================================================
-     PÁGINA 2: ESTATÍSTICA (COMPACTA E ADAPTÁVEL A QUALQUER TELA)
-     ========================================================= */
   #page-estatistica {
     display: none;
     min-height: calc(100dvh - 118px);
@@ -379,37 +360,6 @@
     background-size: 24px 24px;
     pointer-events: none;
   }
-  .stats-topbar {
-    padding-top: calc(env(safe-area-inset-top, 20px) + 10px) !important;
-    padding-left: calc(env(safe-area-inset-left, 0px) + 14px) !important;
-    padding-right: calc(env(safe-area-inset-right, 0px) + 14px) !important;
-    padding-bottom: 4px;
-    display: flex;
-    align-items: center;
-    position: relative;
-    z-index: 5;
-    max-width: 920px;
-    width: 100%;
-    margin: 0 auto;
-  }
-  .btn-back {
-    background: rgba(255, 255, 255, 0.14);
-    backdrop-filter: blur(10px);
-    -webkit-backdrop-filter: blur(10px);
-    color: #ffffff;
-    border: 1px solid rgba(255, 255, 255, 0.28);
-    border-radius: 9px;
-    padding: 6px 12px;
-    font-size: 12px;
-    font-weight: 700;
-    cursor: pointer;
-    text-decoration: none;
-    display: inline-flex;
-    align-items: center;
-    gap: 5px;
-  }
-  .btn-back:active { background: rgba(255, 255, 255, 0.25); }
-
   .stats-canvas {
     flex: 1;
     display: flex;
@@ -459,10 +409,7 @@
     justify-content: center;
     box-shadow: 0 6px 14px rgba(0, 0, 0, 0.20);
   }
-  .icon-pill svg {
-    width: 26px;
-    height: 26px;
-  }
+  .icon-pill svg { width: 26px; height: 26px; }
   .endpoint-label {
     font-size: 10.5px;
     font-weight: 800;
@@ -607,7 +554,6 @@
     gap: 16px;
     margin-top: 10px;
   }
-
   .next-city-card {
     background: rgba(15, 23, 42, 0.72);
     border: 1px solid rgba(56, 189, 248, 0.38);
@@ -671,7 +617,6 @@
     font-weight: 800;
   }
 
-  /* Velocímetro Analógico + Digital Ampliados Proporcionalmente (~1.42x) */
   .speedometer-section {
     padding-top: 16px;
     border-top: 1px solid rgba(255, 255, 255, 0.16);
@@ -704,9 +649,7 @@
     transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.25s ease;
     opacity: 0;
   }
-  #speedo-max-marker-group.visible {
-    opacity: 1;
-  }
+  #speedo-max-marker-group.visible { opacity: 1; }
   .speedo-digital {
     margin-top: 11px;
     display: flex;
@@ -744,9 +687,6 @@
     text-align: center;
   }
 
-  /* =========================================================
-     PÁGINA 3: RADAR (ALERTA E MONITORAMENTO BR-060)
-     ========================================================= */
   #page-radar {
     display: none;
     min-height: calc(100dvh - 118px);
@@ -821,6 +761,19 @@
     gap: 6px;
     flex-wrap: wrap;
   }
+  .radar-count-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    font-size: 11px;
+    font-weight: 800;
+    padding: 4px 10px;
+    border-radius: 999px;
+    background: rgba(34, 197, 94, 0.16);
+    color: #bbf7d0;
+    border: 1px solid rgba(74, 222, 128, 0.45);
+    font-variant-numeric: tabular-nums;
+  }
   .radar-badge-status {
     display: inline-flex;
     align-items: center;
@@ -864,8 +817,6 @@
     border-color: #4ade80;
     color: #bbf7d0;
   }
-
-  /* Chave compacta estilo iOS/Pill para habilitar/desabilitar a vibração */
   .vibrate-switch-btn {
     background: rgba(255, 255, 255, 0.10);
     color: rgba(255, 255, 255, 0.85);
@@ -897,9 +848,7 @@
     flex-shrink: 0;
     transition: background-color 0.22s ease;
   }
-  .vibrate-switch-btn.active .vibrate-pill-track {
-    background: #22c55e;
-  }
+  .vibrate-switch-btn.active .vibrate-pill-track { background: #22c55e; }
   .vibrate-pill-thumb {
     width: 12px;
     height: 12px;
@@ -911,9 +860,7 @@
     box-shadow: 0 1px 3px rgba(0, 0, 0, 0.35);
     transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1);
   }
-  .vibrate-switch-btn.active .vibrate-pill-thumb {
-    transform: translateX(12px);
-  }
+  .vibrate-switch-btn.active .vibrate-pill-thumb { transform: translateX(12px); }
 
   .radar-main-display {
     display: flex;
@@ -1000,7 +947,6 @@
     padding: 0 8px;
   }
 
-  /* Tablet e Computador (>= 680px): layout lado a lado ainda mais compacto e elegante */
   @media (min-width: 680px) {
     .table-wrap { margin: 12px auto; }
     thead th { font-size: 11px; padding: 10px 6px; }
@@ -1050,12 +996,11 @@
 </head>
 <body>
 
-<!-- ==================== CABEÇALHO FIXO COM ALTERNÂNCIA ==================== -->
 <header>
   <div class="header-inner">
     <div class="header-info">
       <h1 id="route-title">Águas Claras (DF) → Goiânia (GO)</h1>
-      <p>197 km • 12 paradas/referências • Passagem direta (~2h38)</p>
+      <p>210 km • 9 paradas/referências • Viagem estimada (~2h44)</p>
     </div>
     <div class="segmented-tabs" role="tablist" aria-label="Alternar visualização">
       <button type="button" id="tab-roteiro" class="seg-tab active" role="tab" aria-selected="true" onclick="openRoteiro(event)">Roteiro</button>
@@ -1065,12 +1010,10 @@
   </div>
 </header>
 
-<!-- ==================== PÁGINA 1: ROTEIRO ==================== -->
 <div id="page-roteiro">
-
   <div class="page-container">
     <div class="toolbar">
-      <span id="status-text">0 de 12 (0,0%)</span>
+      <span id="status-text">0 de 9 (0,0%)</span>
       <div class="toolbar-actions">
         <div id="dir-switch" class="dir-switch" role="switch" aria-checked="false" aria-label="Sentido da viagem: Ida ou Volta" onclick="toggleDirection()">
           <span id="dir-opt-ida" class="dir-opt active">Ida</span>
@@ -1101,7 +1044,7 @@
     <div class="legend">
       • <strong>Ativar GPS / Marcação Manual:</strong> monitora sua localização em tempo real (requer HTTPS) ou <strong>toque no nome/número da cidade</strong> para marcar sua passagem manualmente.<br>
       • <strong>Duração:</strong> somatório contínuo das horas de viagem; zera sempre que você editar manualmente o horário de <strong>Saída</strong> de uma cidade intermediária.<br>
-      • <strong>Botão Zerar:</strong> limpa o progresso do GPS e restaura o horário inicial para <code>05:00</code>.
+      • <strong>Botão Zerar:</strong> limpa o progresso do GPS e restaura o horário inicial para <code>07:00</code>.
     </div>
 
     <div class="bottom-reset-wrap">
@@ -1110,19 +1053,15 @@
   </div>
 </div>
 
-<!-- ==================== PÁGINA 2: ESTATÍSTICA ==================== -->
 <div id="page-estatistica">
-
   <div class="stats-canvas">
     <div class="journey-card">
       <div class="journey-visual">
-        <!-- Início -->
         <div class="endpoint-node">
           <div id="start-icon-pill" class="icon-pill"></div>
           <span id="start-endpoint-label" class="endpoint-label">&nbsp;</span>
         </div>
 
-        <!-- Linha de progresso -->
         <div class="track-wrapper">
           <div id="car-marker" class="car-marker" style="left: 0%;">
             <div id="city-tag" class="city-tag">
@@ -1143,30 +1082,20 @@
                   <stop offset="100%" stop-color="#ef4444" stop-opacity="0"/>
                 </linearGradient>
               </defs>
-              <!-- Facho de farol dianteiro dobrado (visível ao anoitecer / noite) -->
               <polygon class="car-headlight-beam" points="67,16.5 139,8.5 139,30.5 67,20.2" fill="url(#headlightBeamGrad)"/>
-              <!-- Brilho da lanterna traseira vermelha (visível ao anoitecer / noite) -->
               <polygon class="car-taillight-glow" points="8,15.5 -10,12.0 -10,23.5 8,19.8" fill="url(#taillightBeamGrad)"/>
-              <!-- Rack de teto do SUV -->
               <path d="M16 3.5H39.5" stroke="#e2e8f0" stroke-width="1.6" stroke-linecap="round"/>
               <line x1="19" y1="3.5" x2="19" y2="5.2" stroke="#e2e8f0" stroke-width="1.4"/>
               <line x1="36.5" y1="3.5" x2="36.5" y2="5.2" stroke="#e2e8f0" stroke-width="1.4"/>
-              <!-- Carroceria SUV elevada com teto longo, traseira alta e capô robusto -->
               <path d="M8 24.5V14.5C8 12.8 9.0 11.4 10.2 10.2L13.2 6.2C14.1 5.1 15.4 4.5 16.8 4.5H39.5C41.5 4.5 43.3 5.5 44.4 7.2L49.2 13.5H63.5C66.2 13.5 68 15.5 68 18.2V24.5C68 26.0 66.8 27.2 65.2 27.2H60.8" fill="#38bdf8" stroke="#ffffff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
-              <!-- Base elevada (vão livre do solo de SUV) -->
               <path d="M25.5 27.2H45.5" stroke="#ffffff" stroke-width="2.6" stroke-linecap="round"/>
               <path d="M8 24.5C8 26.0 9.1 27.2 10.6 27.2H11.5" stroke="#ffffff" stroke-width="2.4" stroke-linecap="round"/>
-              <!-- Vinco do capô dianteiro -->
               <path d="M50.2 15.8H62.5" stroke="rgba(255,255,255,0.58)" stroke-width="1.3" stroke-linecap="round"/>
-              <!-- 3 janelas laterais características de SUV (vigia traseira + porta traseira + dianteira) -->
               <path d="M12.2 12.2L15.0 7.8H19.5V12.2H12.2Z" fill="#0f172a"/>
               <rect x="21.8" y="7.8" width="9.2" height="4.4" rx="0.8" fill="#0f172a"/>
               <path d="M33.3 7.8H39.5C40.5 7.8 41.4 8.3 42.0 9.1L44.5 12.2H33.3V7.8Z" fill="#0f172a"/>
-              <!-- Lanterna traseira vermelha alta de SUV -->
               <rect x="7.4" y="14.5" width="3.6" height="5.2" rx="1" fill="#ef4444" stroke="#fca5a5" stroke-width="0.6"/>
-              <!-- Farol dianteiro afilado de SUV -->
               <rect x="62.8" y="16.2" width="4.6" height="3.6" rx="1" fill="#facc15"/>
-              <!-- Rodas maiores de SUV com caixa de roda marcada -->
               <circle cx="18.5" cy="28.5" r="6.8" fill="#0f172a" stroke="#ffffff" stroke-width="2.2"/>
               <circle cx="18.5" cy="28.5" r="2.6" fill="#cbd5e1"/>
               <circle cx="53.2" cy="28.5" r="6.8" fill="#0f172a" stroke="#ffffff" stroke-width="2.2"/>
@@ -1181,13 +1110,12 @@
           <div id="bottom-stats-marker" class="bottom-stats-marker" style="left: 0%;">
             <div class="bottom-stats-connector" aria-hidden="true"></div>
             <div id="bottom-stats-pill" class="bottom-stats-pill">
-              <span id="stat-rem" class="stat-rem">2h38 / 197 km</span>
+              <span id="stat-rem" class="stat-rem">2h44 / 210 km</span>
               <span class="stat-rem-label">restantes</span>
             </div>
           </div>
         </div>
 
-        <!-- Final -->
         <div class="endpoint-node">
           <div id="end-icon-pill" class="icon-pill"></div>
           <span id="end-endpoint-label" class="endpoint-label">Goiânia-GO</span>
@@ -1195,26 +1123,11 @@
       </div>
 
       <div class="stats-grid">
-        <!-- Próximas 3 cidades -->
         <div class="next-city-card">
           <span class="next-city-caption">Próximas 3 cidades</span>
-          <div id="next-cities-list" class="next-cities-list">
-            <div class="next-city-row">
-              <span class="next-city-name">1. Taguatinga (DF)</span>
-              <span class="next-city-dist-badge">6 km</span>
-            </div>
-            <div class="next-city-row secondary">
-              <span class="next-city-name">2. Samambaia (DF)</span>
-              <span class="next-city-dist-badge">15 km</span>
-            </div>
-            <div class="next-city-row secondary">
-              <span class="next-city-name">3. Santo Antônio do Descoberto (GO)</span>
-              <span class="next-city-dist-badge">33 km</span>
-            </div>
-          </div>
+          <div id="next-cities-list" class="next-cities-list"></div>
         </div>
 
-        <!-- Velocímetro Real -->
         <div class="speedometer-section">
           <div class="speedo-box">
             <svg class="speedo-svg" viewBox="0 0 240 156" xmlns="http://www.w3.org/2000/svg" aria-label="Velocímetro">
@@ -1230,7 +1143,6 @@
               <path d="M 41.1 148.7 A 84 84 0 1 1 198.9 148.7" fill="none" stroke="rgba(255,255,255,0.14)" stroke-width="10" stroke-linecap="round"/>
               <path d="M 41.1 148.7 A 84 84 0 1 1 198.9 148.7" fill="none" stroke="url(#speedoArcGrad)" stroke-width="10" stroke-linecap="round"/>
               <g id="speedo-ticks"></g>
-              <!-- Marcador (setinha) da velocidade máxima alcançada -->
               <g id="speedo-max-marker-group" aria-label="Velocidade máxima alcançada">
                 <polygon points="115.2,21.5 124.8,21.5 120,31.2" fill="#facc15" stroke="#0f172a" stroke-width="1.3" stroke-linejoin="round"/>
                 <line x1="120" y1="31.2" x2="120" y2="37.5" stroke="#facc15" stroke-width="1.8" stroke-linecap="round"/>
@@ -1255,13 +1167,12 @@
   </div>
 </div>
 
-<!-- ==================== PÁGINA 3: RADAR ==================== -->
 <div id="page-radar">
   <div class="radar-canvas">
-    <!-- Card Principal: Apenas Próximo Radar -->
     <div id="radar-hero-card" class="radar-hero-card">
       <div class="radar-hero-top">
         <span id="radar-status-badge" class="radar-badge-status">● Próximo Radar</span>
+        <span id="radar-updated-count" class="radar-count-pill">0 radares atualizados</span>
         <div class="radar-controls-group">
           <button type="button" id="btn-radar-vibrate" class="vibrate-switch-btn active" role="switch" aria-checked="true" aria-label="Ativar ou desativar alerta por vibração" onclick="toggleRadarVibrate()">
             <span>Vibração</span>
@@ -1278,19 +1189,19 @@
 
       <div class="radar-main-display">
         <div class="speed-limit-sign" aria-label="Limite de velocidade do radar">
-          <span id="radar-next-limit" class="speed-limit-num">60</span>
+          <span id="radar-next-limit" class="speed-limit-num">--</span>
           <span class="speed-limit-unit">km/h</span>
         </div>
         <div class="radar-next-info">
-          <div id="radar-next-title" class="radar-next-title">Radar Fixo • EPTG / Águas Claras</div>
-          <div id="radar-next-sub" class="radar-next-sub">Fiscalização eletrônica • Sentido Brasília → Goiânia</div>
+          <div id="radar-next-title" class="radar-next-title">Atualizando base de radares...</div>
+          <div id="radar-next-sub" class="radar-next-sub">Fonte: github.com/Murkiriel/pardal (DF, GO)</div>
         </div>
       </div>
 
       <div class="radar-metrics-row">
         <div class="radar-metric-box">
           <span class="radar-metric-label">Distância até o radar</span>
-          <span id="radar-next-dist" class="radar-metric-val">1,5 km</span>
+          <span id="radar-next-dist" class="radar-metric-val">--</span>
         </div>
         <div class="radar-metric-box">
           <span class="radar-metric-label">Sua velocidade (GPS)</span>
@@ -1299,43 +1210,29 @@
       </div>
     </div>
 
-    <div class="radar-footnote">
-      Alerta sonoro e/ou vibratório automático a <strong>2,0 km</strong> do próximo radar e reforçado a <strong>1,5 km</strong> se a velocidade GPS exceder o limite.
+    <div id="radar-sync-info" class="radar-footnote">
+      Base Murkiriel/pardal sincronizada a cada carregamento da página • Alerta a <strong>2,0 km</strong> e reforçado a <strong>1,5 km</strong> acima do limite.
     </div>
   </div>
 </div>
 
 <script>
-const idaStops = [{"ordem": 1, "cidade": "Águas Claras (DF)", "minsToNext": 8, "distAcum": 0.0, "pctViagem": 0.0, "lat": -15.8347, "lon": -48.0267}, {"ordem": 2, "cidade": "Taguatinga (DF)", "minsToNext": 10, "distAcum": 6.0, "pctViagem": 3.0, "lat": -15.8395, "lon": -48.0555}, {"ordem": 3, "cidade": "Samambaia (DF)", "minsToNext": 14, "distAcum": 15.0, "pctViagem": 7.6, "lat": -15.8753, "lon": -48.0853}, {"ordem": 4, "cidade": "Santo Antônio do Descoberto (GO)", "minsToNext": 18, "distAcum": 33.0, "pctViagem": 16.8, "lat": -15.9417, "lon": -48.2611}, {"ordem": 5, "cidade": "Outlet Premium (Alexânia-GO)", "minsToNext": 5, "distAcum": 60.0, "pctViagem": 30.5, "lat": -16.0636, "lon": -48.4633}, {"ordem": 6, "cidade": "Alexânia (GO)", "minsToNext": 11, "distAcum": 66.0, "pctViagem": 33.5, "lat": -16.0825, "lon": -48.5072}, {"ordem": 7, "cidade": "Jerivá (Abadiânia-GO)", "minsToNext": 14, "distAcum": 82.0, "pctViagem": 41.6, "lat": -16.1436, "lon": -48.6228}, {"ordem": 8, "cidade": "Abadiânia (GO)", "minsToNext": 24, "distAcum": 103.0, "pctViagem": 52.3, "lat": -16.2044, "lon": -48.7072}, {"ordem": 9, "cidade": "Anápolis (GO)", "minsToNext": 22, "distAcum": 141.0, "pctViagem": 71.6, "lat": -16.3281, "lon": -48.9531}, {"ordem": 10, "cidade": "Terezópolis de Goiás (GO)", "minsToNext": 14, "distAcum": 171.0, "pctViagem": 86.8, "lat": -16.4694, "lon": -49.0972}, {"ordem": 11, "cidade": "Goianápolis (GO)", "minsToNext": 16, "distAcum": 181.0, "pctViagem": 91.9, "lat": -16.5106, "lon": -49.0247}, {"ordem": 12, "cidade": "Goiânia (GO)", "minsToNext": 0, "distAcum": 197.0, "pctViagem": 100.0, "lat": -16.6869, "lon": -49.2648}];
+const STORAGE_PREFIX = "gyn_gps_";
+const DEFAULT_DEPARTURE = "07:00";
+const IDA_TITLE = "Águas Claras (DF) → Goiânia (GO)";
+const VOLTA_TITLE = "Goiânia (GO) → Águas Claras (DF)";
+const ORIGIN_CITY = "Águas Claras (DF)";
+const DEST_CITY = "Goiânia (GO)";
+const DEST_SHORT = "Goiânia-GO";
+const CORRIDOR_MAX_KM = 12.0;
+const GPS_TRIGGER_RADIUS_KM = 4.0;
+const PARDAL_STATES = ["DF", "GO"];
+const PARDAL_RAW_BASE = "https://raw.githubusercontent.com/Murkiriel/pardal/main/estados";
 
-const idaRadars = [
-  { id: "r01", nome: "Radar Fixo • EPTG / Águas Claras", local: "DF-085 • Saída Águas Claras", limite: 60, distIda: 1.5, lat: -15.8375, lon: -48.0340 },
-  { id: "r02", nome: "Radar Fixo • Taguatinga / Pistão Sul", local: "DF-085 • Ligação Taguatinga-DF", limite: 60, distIda: 5.5, lat: -15.8445, lon: -48.0510 },
-  { id: "r03", nome: "Radar Fixo • Samambaia Sul (DF-085)", local: "DF-085 • Acesso Samambaia-DF", limite: 60, distIda: 10.5, lat: -15.8595, lon: -48.0675 },
-  { id: "r04", nome: "Radar Fixo • Samambaia (BR-060)", local: "BR-060 • Perímetro urbano Samambaia-DF", limite: 60, distIda: 14.5, lat: -15.8725, lon: -48.0820 },
-  { id: "r05", nome: "Radar Fixo • Recanto das Emas / BR-060", local: "BR-060 • Trecho DF", limite: 80, distIda: 20.0, lat: -15.8915, lon: -48.1320 },
-  { id: "r06", nome: "Radar Fixo • Engenho das Lajes", local: "BR-060 • Próximo à divisa DF/GO", limite: 60, distIda: 27.5, lat: -15.9215, lon: -48.2090 },
-  { id: "r07", nome: "Radar Fixo • Santo Antônio do Descoberto (Leste)", local: "BR-060 • Entrada Santo Antônio-GO", limite: 80, distIda: 32.5, lat: -15.9400, lon: -48.2570 },
-  { id: "r08", nome: "Radar Fixo • Santo Antônio do Descoberto (Oeste)", local: "BR-060 • Trecho urbano Santo Antônio-GO", limite: 60, distIda: 35.5, lat: -15.9510, lon: -48.2850 },
-  { id: "r09", nome: "Radar Fixo • Ponte Rio Corumbá", local: "BR-060 • Travessia Rio Corumbá", limite: 80, distIda: 47.0, lat: -16.0080, lon: -48.3680 },
-  { id: "r10", nome: "Radar Fixo • Outlet Premium", local: "BR-060 • Passarela / Acesso Outlet", limite: 80, distIda: 60.0, lat: -16.0636, lon: -48.4633 },
-  { id: "r11", nome: "Radar Fixo • Alexânia (Trevo Principal)", local: "BR-060 • Acesso Alexânia-GO", limite: 60, distIda: 66.0, lat: -16.0825, lon: -48.5072 },
-  { id: "r12", nome: "Radar Fixo • Praça de Pedágio Alexânia", local: "BR-060 • Redução de velocidade / Cabines", limite: 60, distIda: 71.0, lat: -16.1020, lon: -48.5450 },
-  { id: "r13", nome: "Radar Fixo • Jerivá (Abadiânia-GO)", local: "BR-060 • Travessia urbana Jerivá", limite: 60, distIda: 82.0, lat: -16.1436, lon: -48.6228 },
-  { id: "r14", nome: "Radar Fixo • Abadiânia (Trevo)", local: "BR-060 • Perímetro urbano Abadiânia-GO", limite: 60, distIda: 103.0, lat: -16.2044, lon: -48.7072 },
-  { id: "r15", nome: "Radar Fixo • Posto / Trecho Abadiânia-Anápolis", local: "BR-060 • Rodovia Concebra", limite: 80, distIda: 118.0, lat: -16.2560, lon: -48.8020 },
-  { id: "r16", nome: "Radar Fixo • Interlândia / Anápolis Leste", local: "BR-060 • Aproximação Anápolis-GO", limite: 80, distIda: 132.0, lat: -16.3020, lon: -48.8850 },
-  { id: "r17", nome: "Radar Fixo • Contorno de Anápolis (DAIA)", local: "BR-060 • Anel / Distrito Industrial", limite: 80, distIda: 141.5, lat: -16.3310, lon: -48.9560 },
-  { id: "r18", nome: "Radar Fixo • Anápolis Sul / Saída Goiânia", local: "BR-060 • Saída Anápolis-GO", limite: 80, distIda: 149.0, lat: -16.3720, lon: -48.9980 },
-  { id: "r19", nome: "Radar Fixo • Praça de Pedágio Goianápolis", local: "BR-060 • Cabines de pedágio", limite: 60, distIda: 162.0, lat: -16.4320, lon: -49.0540 },
-  { id: "r20", nome: "Radar Fixo • Terezópolis de Goiás", local: "BR-060 • Travessia Terezópolis-GO", limite: 60, distIda: 171.0, lat: -16.4694, lon: -49.0972 },
-  { id: "r21", nome: "Radar Fixo • Trevo de Goianápolis", local: "BR-060 • Acesso Goianápolis-GO", limite: 60, distIda: 181.0, lat: -16.5106, lon: -49.0247 },
-  { id: "r22", nome: "Radar Fixo • Posto PRF / Entrada Goiânia", local: "BR-060 • Aproximação Goiânia-GO", limite: 80, distIda: 189.0, lat: -16.6150, lon: -49.1980 },
-  { id: "r23", nome: "Radar Fixo • Jardim Guanabara / Perimetral", local: "BR-060 • Perímetro urbano Goiânia-GO", limite: 60, distIda: 193.0, lat: -16.6520, lon: -49.2350 },
-  { id: "r24", nome: "Radar Fixo • Av. Goiás / Região Central", local: "Goiânia-GO • Corredor urbano final", limite: 50, distIda: 197.0, lat: -16.6869, lon: -49.2648 }
-];
+const idaStops = [{"ordem": 1, "cidade": "Águas Claras (DF)", "minsToNext": 12, "distAcum": 0.0, "pctViagem": 0.0, "lat": -15.8348, "lon": -48.0268}, {"ordem": 2, "cidade": "Taguatinga (DF)", "minsToNext": 22, "distAcum": 6.5, "pctViagem": 3.1, "lat": -15.8333, "lon": -48.0564}, {"ordem": 3, "cidade": "Santo Antônio do Descoberto / Eng. das Lajes (GO)", "minsToNext": 22, "distAcum": 38.0, "pctViagem": 18.1, "lat": -15.962, "lon": -48.268}, {"ordem": 4, "cidade": "Outlet Premium Brasília / Jerivá (GO)", "minsToNext": 14, "distAcum": 70.0, "pctViagem": 33.3, "lat": -16.0532, "lon": -48.4312}, {"ordem": 5, "cidade": "Alexânia (GO)", "minsToNext": 22, "distAcum": 86.0, "pctViagem": 41.0, "lat": -16.0825, "lon": -48.5072}, {"ordem": 6, "cidade": "Abadiânia (GO)", "minsToNext": 28, "distAcum": 116.0, "pctViagem": 55.2, "lat": -16.2039, "lon": -48.7069}, {"ordem": 7, "cidade": "Anápolis (GO)", "minsToNext": 20, "distAcum": 153.0, "pctViagem": 72.9, "lat": -16.3281, "lon": -48.9531}, {"ordem": 8, "cidade": "Terezópolis de Goiás (GO)", "minsToNext": 24, "distAcum": 182.0, "pctViagem": 86.7, "lat": -16.4631, "lon": -49.0964}, {"ordem": 9, "cidade": "Goiânia (GO)", "minsToNext": 0, "distAcum": 210.0, "pctViagem": 100.0, "lat": -16.6869, "lon": -49.2648}];
 
-const GPS_TRIGGER_RADIUS_KM = 12.0;
+let idaRadars = [];
+let radarSyncStatus = "Sincronizando Murkiriel/pardal...";
 const TOTAL_DIST_KM = idaStops[idaStops.length - 1].distAcum;
 
 const voltaStops = (() => {
@@ -1357,7 +1254,7 @@ const voltaStops = (() => {
   });
 })();
 
-const HOUSE_ICON_SVG = `<svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Águas Claras (DF)">
+const HOUSE_ICON_SVG = `<svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Origem">
   <path d="M8 30L32 10L56 30" stroke="#1f4e78" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
   <path d="M14 27L32 12L50 27V54H14V27Z" fill="#dbeafe" stroke="#1f4e78" stroke-width="3.5" stroke-linejoin="round"/>
   <rect x="27" y="37" width="10" height="17" rx="1.5" fill="#1f4e78"/>
@@ -1365,7 +1262,7 @@ const HOUSE_ICON_SVG = `<svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w
   <rect x="39" y="33" width="6" height="6" rx="1" fill="#ffffff" stroke="#1f4e78" stroke-width="2"/>
 </svg>`;
 
-const PALM_ICON_SVG = `<svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Goiânia (GO)">
+const DEST_ICON_SVG = `<svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Destino">
   <rect x="10" y="24" width="14" height="32" rx="2" fill="#bae6fd" stroke="#1f4e78" stroke-width="3"/>
   <rect x="26" y="12" width="16" height="44" rx="2" fill="#dbeafe" stroke="#1f4e78" stroke-width="3"/>
   <rect x="44" y="28" width="10" height="28" rx="2" fill="#93c5fd" stroke="#1f4e78" stroke-width="3"/>
@@ -1399,12 +1296,12 @@ const safeStorage = {
   }
 };
 
-let direction = safeStorage.get("goiania_gps_direction") === "volta" ? "volta" : "ida";
+let direction = safeStorage.get(STORAGE_PREFIX + "direction") === "volta" ? "volta" : "ida";
 let stops = direction === "volta" ? voltaStops : idaStops;
 
 function loadDirectionState(dir) {
-  const prefix = dir === "volta" ? "goiania_gps_volta_" : "goiania_gps_";
-  const dep = safeStorage.get(prefix + "startDeparture") || "05:00";
+  const prefix = dir === "volta" ? (STORAGE_PREFIX + "volta_") : STORAGE_PREFIX;
+  const dep = safeStorage.get(prefix + "startDeparture") || DEFAULT_DEPARTURE;
   let manuals = {};
   try { manuals = JSON.parse(safeStorage.get(prefix + "manualDepartures") || "{}"); } catch (e) { manuals = {}; }
   let passed = parseInt(safeStorage.get(prefix + "passedUpToIndex") || "-1", 10);
@@ -1419,12 +1316,175 @@ let watchId = null;
 let prevGpsFix = null;
 let latestUserCoords = null;
 let latestSpeedKmh = 0;
-let radarSoundEnabled = safeStorage.get("goiania_radar_sound") === "1";
-let radarVibrateEnabled = safeStorage.get("goiania_radar_vibrate") !== "0";
+let radarSoundEnabled = safeStorage.get(STORAGE_PREFIX + "radar_sound") === "1";
+let radarVibrateEnabled = safeStorage.get(STORAGE_PREFIX + "radar_vibrate") !== "0";
 let lastBeepTs = 0;
 let lastVibrateTs = 0;
 let audioCtx = null;
 const SPEEDO_MAX_KMH = 180;
+
+function haversineKm(lat1, lon1, lat2, lon2) {
+  const toRad = deg => deg * Math.PI / 180;
+  const R = 6371;
+  const dLat = toRad(lat2 - lat1);
+  const dLon = toRad(lon2 - lon1);
+  const a = Math.sin(dLat / 2) * Math.sin(dLat / 2) +
+            Math.cos(toRad(lat1)) * Math.cos(toRad(lat2)) *
+            Math.sin(dLon / 2) * Math.sin(dLon / 2);
+  return R * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
+}
+
+function projectPointOnSegment(lat, lon, aLat, aLon, bLat, bLon) {
+  const avgLatRad = ((aLat + bLat) / 2) * Math.PI / 180;
+  const kx = Math.cos(avgLatRad);
+  const ax = aLon * kx, ay = aLat;
+  const bx = bLon * kx, by = bLat;
+  const px = lon * kx, py = lat;
+  const vx = bx - ax, vy = by - ay;
+  const wx = px - ax, wy = py - ay;
+  const len2 = vx * vx + vy * vy;
+  let t = len2 > 0 ? (wx * vx + wy * vy) / len2 : 0;
+  t = Math.max(0, Math.min(1, t));
+  const projLat = aLat + t * (bLat - aLat);
+  const projLon = aLon + t * (bLon - aLon);
+  return { t, distKm: haversineKm(lat, lon, projLat, projLon) };
+}
+
+function estimateRouteDistIda(lat, lon) {
+  let bestDistIda = 0;
+  let minCorridorDist = Infinity;
+  for (let i = 0; i < idaStops.length - 1; i++) {
+    const a = idaStops[i];
+    const b = idaStops[i + 1];
+    const proj = projectPointOnSegment(lat, lon, a.lat, a.lon, b.lat, b.lon);
+    if (proj.distKm < minCorridorDist) {
+      minCorridorDist = proj.distKm;
+      bestDistIda = a.distAcum + proj.t * (b.distAcum - a.distAcum);
+    }
+  }
+  return { distIda: Number(bestDistIda.toFixed(1)), corridorDistKm: minCorridorDist };
+}
+
+function parseCsvLine(line) {
+  const result = [];
+  let current = "";
+  let inQuotes = false;
+  for (let i = 0; i < line.length; i++) {
+    const ch = line[i];
+    if (ch === '"') {
+      inQuotes = !inQuotes;
+    } else if (ch === "," && !inQuotes) {
+      result.push(current.trim());
+      current = "";
+    } else {
+      current += ch;
+    }
+  }
+  result.push(current.trim());
+  return result;
+}
+
+function parsePardalCsv(csvText, uf) {
+  const lines = csvText.split(/\r?\n/).filter(l => l.trim().length > 0);
+  if (lines.length < 2) return [];
+  const headers = parseCsvLine(lines[0]).map(h => h.toLowerCase());
+  const idxLat = headers.indexOf("lat");
+  const idxLng = headers.indexOf("lng");
+  const idxKind = headers.indexOf("kind");
+  const idxLimit = headers.indexOf("limit_kmh");
+  const idxSource = headers.indexOf("source");
+  const idxActive = headers.indexOf("active");
+  const idxDir = headers.indexOf("direction_deg");
+
+  if (idxLat < 0 || idxLng < 0) return [];
+
+  const parsed = [];
+  for (let i = 1; i < lines.length; i++) {
+    const cols = parseCsvLine(lines[i]);
+    const activeVal = idxActive >= 0 ? cols[idxActive] : "1";
+    if (activeVal === "0" || String(activeVal).toLowerCase() === "false") continue;
+
+    const lat = parseFloat(cols[idxLat]);
+    const lon = parseFloat(cols[idxLng]);
+    if (Number.isNaN(lat) || Number.isNaN(lon)) continue;
+
+    const { distIda, corridorDistKm } = estimateRouteDistIda(lat, lon);
+    if (corridorDistKm > CORRIDOR_MAX_KM) continue;
+
+    const limitRaw = idxLimit >= 0 ? parseInt(cols[idxLimit], 10) : NaN;
+    const limite = !Number.isNaN(limitRaw) && limitRaw > 0 ? limitRaw : 60;
+    const kind = idxKind >= 0 && cols[idxKind] ? cols[idxKind] : "FIXED";
+    const source = idxSource >= 0 && cols[idxSource] ? cols[idxSource] : uf;
+    const dirDeg = idxDir >= 0 && cols[idxDir] ? cols[idxDir] : "";
+
+    const kindLabel = kind === "SECTION" ? "Radar de trecho" : (kind === "RED_LIGHT" ? "Avanço/Radar" : "Radar fixo");
+    parsed.push({
+      id: `${uf}-${i}-${lat.toFixed(4)}-${lon.toFixed(4)}`,
+      nome: `${kindLabel} (${uf})`,
+      local: `${uf} • ${source}${dirDeg ? ` • ${dirDeg}°` : ""} (${lat.toFixed(4)}, ${lon.toFixed(4)})`,
+      limite,
+      lat,
+      lon,
+      distIda,
+      corridorDistKm
+    });
+  }
+  return parsed;
+}
+
+function updateRadarCountDisplay(count, sourceMode) {
+  const el = document.getElementById("radar-updated-count");
+  if (!el) return;
+  const safeCount = Number.isFinite(count) ? count : 0;
+  const suffix = sourceMode === "cache" ? " (cache)" : (sourceMode === "live" ? " • Murkiriel/pardal" : "");
+  el.textContent = `${safeCount} ${safeCount === 1 ? "radar atualizado" : "radares atualizados"}${suffix}`;
+}
+
+async function refreshRadarsFromPardal() {
+  radarSyncStatus = "Sincronizando Murkiriel/pardal...";
+  updateRadarSyncFootnote();
+
+  try {
+    const responses = await Promise.all(
+      PARDAL_STATES.map(async uf => {
+        const url = `${PARDAL_RAW_BASE}/${uf}/radares.csv`;
+        const resp = await fetch(url, { cache: "no-store" });
+        if (!resp.ok) throw new Error(`HTTP ${resp.status} em ${uf}`);
+        const text = await resp.text();
+        return parsePardalCsv(text, uf);
+      })
+    );
+
+    const merged = responses.flat().sort((a, b) => a.distIda - b.distIda);
+    idaRadars = merged;
+    safeStorage.set(STORAGE_PREFIX + "pardal_radars_cache", JSON.stringify(merged));
+    safeStorage.set(STORAGE_PREFIX + "pardal_radars_updated_at", new Date().toLocaleTimeString("pt-BR", { hour: "2-digit", minute: "2-digit", second: "2-digit" }));
+    radarSyncStatus = `${merged.length} radares atualizados de Murkiriel/pardal (${PARDAL_STATES.join(", ")})`;
+    updateRadarCountDisplay(merged.length, "live");
+  } catch (err) {
+    let fallbackList = [];
+    try {
+      fallbackList = JSON.parse(safeStorage.get(STORAGE_PREFIX + "pardal_radars_cache") || "[]");
+    } catch (e) {
+      fallbackList = [];
+    }
+    idaRadars = Array.isArray(fallbackList) ? fallbackList : [];
+    const cachedTime = safeStorage.get(STORAGE_PREFIX + "pardal_radars_updated_at");
+    radarSyncStatus = idaRadars.length > 0
+      ? `Sem rede agora; usando ${idaRadars.length} radares em cache (${cachedTime || "salvo"})`
+      : "Não foi possível obter radares de Murkiriel/pardal neste carregamento";
+    updateRadarCountDisplay(idaRadars.length, idaRadars.length > 0 ? "cache" : "none");
+  }
+
+  updateRadarSyncFootnote();
+  updateRadarUI();
+}
+
+function updateRadarSyncFootnote() {
+  const el = document.getElementById("radar-sync-info");
+  if (!el) return;
+  el.innerHTML = `${radarSyncStatus} • Alerta a <strong>2,0 km</strong> e reforçado a <strong>1,5 km</strong> acima do limite.`;
+}
 
 function getOrderedRadars() {
   if (direction === "volta") {
@@ -1455,7 +1515,7 @@ function triggerRadarVibration(isOverspeed) {
 
 function toggleRadarVibrate() {
   radarVibrateEnabled = !radarVibrateEnabled;
-  safeStorage.set("goiania_radar_vibrate", radarVibrateEnabled ? "1" : "0");
+  safeStorage.set(STORAGE_PREFIX + "radar_vibrate", radarVibrateEnabled ? "1" : "0");
   syncRadarVibrateSwitch();
   if (radarVibrateEnabled) {
     try {
@@ -1518,7 +1578,7 @@ function playRadarBeep(isOverspeed) {
 
 function toggleRadarSound() {
   radarSoundEnabled = !radarSoundEnabled;
-  safeStorage.set("goiania_radar_sound", radarSoundEnabled ? "1" : "0");
+  safeStorage.set(STORAGE_PREFIX + "radar_sound", radarSoundEnabled ? "1" : "0");
   syncRadarSoundButton();
   if (radarSoundEnabled) {
     try {
@@ -1581,11 +1641,11 @@ function updateRadarUI() {
 
   if (!nextRadar) {
     if (heroCard) heroCard.classList.remove("alert-warn", "alert-danger");
-    if (badgeEl) badgeEl.textContent = "✓ Trecho concluído";
+    if (badgeEl) badgeEl.textContent = radars.length > 0 ? "✓ Trecho concluído" : "● Base Pardal";
     if (limitEl) limitEl.textContent = "--";
-    if (titleEl) titleEl.textContent = "Sem próximos radares no trajeto";
-    if (subEl) subEl.textContent = direction === "volta" ? "Chegada em Águas Claras (DF)" : "Chegada em Goiânia (GO)";
-    if (distEl) distEl.textContent = "0,0 km";
+    if (titleEl) titleEl.textContent = radars.length > 0 ? "Sem próximos radares no trajeto" : "Aguardando radares da base Pardal";
+    if (subEl) subEl.textContent = direction === "volta" ? `Chegada em ${ORIGIN_CITY}` : `Chegada em ${DEST_CITY}`;
+    if (distEl) distEl.textContent = radars.length > 0 ? "0,0 km" : "--";
     return;
   }
 
@@ -1608,7 +1668,7 @@ function updateRadarUI() {
   if (limitEl) limitEl.textContent = String(nextRadar.limite);
   if (titleEl) titleEl.textContent = nextRadar.nome;
   if (subEl) {
-    const dirText = direction === "volta" ? "Goiânia → Brasília" : "Brasília → Goiânia";
+    const dirText = direction === "volta" ? VOLTA_TITLE : IDA_TITLE;
     subEl.textContent = `${nextRadar.local} • ${dirText}`;
   }
   if (distEl) {
@@ -1632,7 +1692,7 @@ function applyDirectionUI() {
 
   const titleEl = document.getElementById("route-title");
   if (titleEl) {
-    titleEl.textContent = isVolta ? "Goiânia (GO) → Águas Claras (DF)" : "Águas Claras (DF) → Goiânia (GO)";
+    titleEl.textContent = isVolta ? VOLTA_TITLE : IDA_TITLE;
   }
 
   const sw = document.getElementById("dir-switch");
@@ -1652,8 +1712,8 @@ function applyDirectionUI() {
   if (startIcon && endIcon && startLabel && endLabel) {
     startIcon.innerHTML = HOUSE_ICON_SVG;
     startLabel.innerHTML = "&nbsp;";
-    endIcon.innerHTML = PALM_ICON_SVG;
-    endLabel.textContent = "Goiânia-GO";
+    endIcon.innerHTML = DEST_ICON_SVG;
+    endLabel.textContent = DEST_SHORT;
   }
 
   const carSvg = document.getElementById("car-svg");
@@ -1665,7 +1725,7 @@ function applyDirectionUI() {
 function toggleDirection() {
   saveState();
   direction = direction === "ida" ? "volta" : "ida";
-  safeStorage.set("goiania_gps_direction", direction);
+  safeStorage.set(STORAGE_PREFIX + "direction", direction);
   const loaded = loadDirectionState(direction);
   startDeparture = loaded.dep;
   manualDepartures = loaded.manuals;
@@ -1724,11 +1784,11 @@ function setCarMovementBySpeed(kmh) {
     return;
   }
 
-  let bounceDuration = "0.48s"; // Até 40 km/h: moderado
+  let bounceDuration = "0.48s";
   if (speed > 80) {
-    bounceDuration = "0.22s"; // Acima de 80 km/h: um pouco mais rápido
+    bounceDuration = "0.22s";
   } else if (speed > 40) {
-    bounceDuration = "0.32s"; // De 41 até 80 km/h: médio
+    bounceDuration = "0.32s";
   }
 
   carSvg.style.setProperty("--car-bounce-duration", bounceDuration);
@@ -1737,7 +1797,6 @@ function setCarMovementBySpeed(kmh) {
 
 function syncMaxSpeedMarkerUI() {
   const safeMax = Math.max(0, Math.round(maxSpeedKmh || 0));
-
   const maxMarker = document.getElementById("speedo-max-marker-group");
   if (maxMarker) {
     const clampedMax = Math.min(SPEEDO_MAX_KMH, safeMax);
@@ -1763,7 +1822,6 @@ function updateSpeedometerUI(kmh, statusMsg) {
     saveState();
   }
   syncMaxSpeedMarkerUI();
-
   setCarMovementBySpeed(safeKmh);
 
   if (statusMsg !== undefined) {
@@ -1924,23 +1982,12 @@ function updateProgressGraphic(liveUserCoords) {
 }
 
 function saveState() {
-  const prefix = direction === "volta" ? "goiania_gps_volta_" : "goiania_gps_";
-  safeStorage.set("goiania_gps_direction", direction);
+  const prefix = direction === "volta" ? (STORAGE_PREFIX + "volta_") : STORAGE_PREFIX;
+  safeStorage.set(STORAGE_PREFIX + "direction", direction);
   safeStorage.set(prefix + "startDeparture", startDeparture);
   safeStorage.set(prefix + "manualDepartures", JSON.stringify(manualDepartures));
   safeStorage.set(prefix + "passedUpToIndex", String(passedUpToIndex));
   safeStorage.set(prefix + "maxSpeedKmh", String(maxSpeedKmh));
-}
-
-function haversineKm(lat1, lon1, lat2, lon2) {
-  const toRad = deg => deg * Math.PI / 180;
-  const R = 6371;
-  const dLat = toRad(lat2 - lat1);
-  const dLon = toRad(lon2 - lon1);
-  const a = Math.sin(dLat / 2) * Math.sin(dLat / 2) +
-            Math.cos(toRad(lat1)) * Math.cos(toRad(lat2)) *
-            Math.sin(dLon / 2) * Math.sin(dLon / 2);
-  return R * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
 }
 
 function setGpsBanner(msg, type) {
@@ -2128,7 +2175,7 @@ function renderTable() {
 }
 
 function onDepartureChange(idx, newValue) {
-  if (idx === 0) startDeparture = newValue || "05:00";
+  if (idx === 0) startDeparture = newValue || DEFAULT_DEPARTURE;
   else if (!newValue) delete manualDepartures[idx];
   else manualDepartures[idx] = newValue;
   saveState();
@@ -2142,7 +2189,7 @@ function toggleCityPassed(idx) {
 }
 
 function resetAll() {
-  startDeparture = "05:00";
+  startDeparture = DEFAULT_DEPARTURE;
   manualDepartures = {};
   passedUpToIndex = -1;
   maxSpeedKmh = 0;
@@ -2161,7 +2208,6 @@ function updateCarHeadlightByTime() {
   if (!carSvg) return;
   const now = new Date();
   const minsOfDay = now.getHours() * 60 + now.getMinutes();
-  // Ao anoitecer / período noturno: das 18:00 (1080 min) até 05:59 (359 min)
   const isDuskOrNight = (minsOfDay >= 18 * 60 || minsOfDay < 6 * 60);
   carSvg.classList.toggle("night-mode", isDuskOrNight);
 }
@@ -2175,6 +2221,7 @@ updateCarHeadlightByTime();
 setInterval(updateCarHeadlightByTime, 30000);
 renderTable();
 toggleGPS();
+refreshRadarsFromPardal();
 </script>
 </body>
 </html>
