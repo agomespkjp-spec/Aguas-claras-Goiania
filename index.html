@@ -817,56 +817,6 @@
     border-color: #4ade80;
     color: #bbf7d0;
   }
-  .vibrate-switch-btn {
-    background: rgba(255, 255, 255, 0.10);
-    color: rgba(255, 255, 255, 0.85);
-    border: 1px solid rgba(255, 255, 255, 0.24);
-    border-radius: 999px;
-    padding: 4px 8px 4px 9px;
-    font-size: 11px;
-    font-weight: 700;
-    font-family: inherit;
-    cursor: pointer;
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-    user-select: none;
-    transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
-  }
-  .vibrate-switch-btn.active {
-    background: rgba(34, 197, 94, 0.22);
-    border-color: rgba(74, 222, 128, 0.65);
-    color: #dcfce7;
-  }
-  .vibrate-pill-track {
-    width: 28px;
-    height: 16px;
-    border-radius: 999px;
-    background: rgba(148, 163, 184, 0.42);
-    position: relative;
-    display: inline-block;
-    flex-shrink: 0;
-    transition: background-color 0.22s ease;
-  }
-  .vibrate-switch-btn.active .vibrate-pill-track { background: #22c55e; }
-  .vibrate-pill-thumb {
-    width: 12px;
-    height: 12px;
-    border-radius: 50%;
-    background: #ffffff;
-    position: absolute;
-    top: 2px;
-    left: 2px;
-    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.35);
-    transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1);
-  }
-  .vibrate-switch-btn.active .vibrate-pill-thumb { transform: translateX(12px); }
-
-  .radar-main-display {
-    display: flex;
-    align-items: center;
-    gap: 14px;
-  }
   .speed-limit-sign {
     width: 72px;
     height: 72px;
@@ -992,6 +942,97 @@
     .next-city-name { font-size: 13px; }
     .next-city-row.secondary .next-city-name { font-size: 12.5px; }
   }
+
+  /* Layout fixo e otimizado para visualização contínua em viagem */
+  html, body {
+    height: 100dvh;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    padding-bottom: 0 !important;
+  }
+  header {
+    flex-shrink: 0;
+    position: relative !important;
+  }
+  #page-roteiro {
+    flex: 1;
+    min-height: 0;
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+    padding-bottom: calc(env(safe-area-inset-bottom, 12px) + 18px);
+  }
+  #page-roteiro thead th {
+    position: sticky;
+    top: 0;
+    z-index: 15;
+    box-shadow: 0 1px 0 rgba(0,0,0,0.15);
+  }
+  #page-estatistica, #page-radar {
+    flex: 1;
+    min-height: 0 !important;
+    height: auto !important;
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+  .stats-canvas {
+    min-height: 100%;
+    padding: 10px 12px calc(env(safe-area-inset-bottom, 10px) + 12px) !important;
+  }
+  .journey-card {
+    min-height: 100% !important;
+    max-height: none !important;
+    padding: 18px 14px 16px !important;
+  }
+  .radar-canvas {
+    min-height: 100%;
+    padding: 14px 14px calc(env(safe-area-inset-bottom, 12px) + 16px) !important;
+  }
+  .btn-wakelock {
+    background: #e2e8f0;
+    color: #334155;
+    border: 1px solid #cbd5e1;
+    border-radius: 6px;
+    padding: 5px 8px;
+    font-size: 11px;
+    font-weight: 700;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+  }
+  .btn-wakelock.active {
+    background: #fef3c7;
+    color: #92400e;
+    border-color: #f59e0b;
+  }
+  /* Melhor contraste e legibilidade na tabela e painéis */
+  td {
+    font-size: 12.5px !important;
+    padding: 8px 3px !important;
+  }
+  td.cidade {
+    font-weight: 600 !important;
+  }
+  td.chegada {
+    font-size: 13px !important;
+  }
+  input[type="time"] {
+    max-width: 66px !important;
+    font-size: 11.5px !important;
+    padding: 4px 2px !important;
+  }
+  .speed-limit-sign {
+    width: 82px !important;
+    height: 82px !important;
+    border-width: 8px !important;
+  }
+  .speed-limit-num {
+    font-size: 29px !important;
+  }
+  .radar-metric-val {
+    font-size: 22px !important;
+  }
+
 </style>
 </head>
 <body>
@@ -1019,6 +1060,7 @@
           <span id="dir-opt-ida" class="dir-opt active">Ida</span>
           <span id="dir-opt-volta" class="dir-opt">Volta</span>
         </div>
+        <button type="button" id="btn-wakelock" class="btn-wakelock active" onclick="toggleWakeLock()" title="Mantém a tela sempre acesa">☀️ Tela Fixa</button>
         <button id="btn-gps" class="btn-gps" onclick="toggleGPS()">Ativar GPS</button>
       </div>
     </div>
@@ -1172,12 +1214,6 @@
     <div id="radar-hero-card" class="radar-hero-card">
       <div class="radar-hero-top">
         <div class="radar-controls-group">
-          <button type="button" id="btn-radar-vibrate" class="vibrate-switch-btn active" role="switch" aria-checked="true" aria-label="Ativar ou desativar alerta por vibração" onclick="toggleRadarVibrate()">
-            <span>Vibração</span>
-            <span class="vibrate-pill-track" aria-hidden="true">
-              <span class="vibrate-pill-thumb"></span>
-            </span>
-          </button>
           <button type="button" id="btn-radar-sound" class="btn-radar-sound" onclick="toggleRadarSound()">
             <span id="radar-sound-icon">🔇</span>
             <span id="radar-sound-label">Som: Off</span>
@@ -1315,9 +1351,7 @@ let prevGpsFix = null;
 let latestUserCoords = null;
 let latestSpeedKmh = 0;
 let radarSoundEnabled = safeStorage.get(STORAGE_PREFIX + "radar_sound") === "1";
-let radarVibrateEnabled = safeStorage.get(STORAGE_PREFIX + "radar_vibrate") !== "0";
 let lastBeepTs = 0;
-let lastVibrateTs = 0;
 let audioCtx = null;
 const SPEEDO_MAX_KMH = 180;
 
@@ -1497,45 +1531,8 @@ function getOrderedRadars() {
   }));
 }
 
-function triggerRadarVibration(isOverspeed) {
-  if (!radarVibrateEnabled) return;
-  const now = Date.now();
-  const minInterval = isOverspeed ? 1800 : 4500;
-  if (now - lastVibrateTs < minInterval) return;
-  lastVibrateTs = now;
 
-  try {
-    if (typeof navigator !== "undefined" && typeof navigator.vibrate === "function") {
-      navigator.vibrate(isOverspeed ? [220, 90, 220, 90, 280] : [180, 90, 180]);
-    }
-  } catch (e) {}
-}
 
-function toggleRadarVibrate() {
-  radarVibrateEnabled = !radarVibrateEnabled;
-  safeStorage.set(STORAGE_PREFIX + "radar_vibrate", radarVibrateEnabled ? "1" : "0");
-  syncRadarVibrateSwitch();
-  if (radarVibrateEnabled) {
-    try {
-      if (typeof navigator !== "undefined" && typeof navigator.vibrate === "function") {
-        navigator.vibrate(80);
-      }
-    } catch (e) {}
-  } else {
-    try {
-      if (typeof navigator !== "undefined" && typeof navigator.vibrate === "function") {
-        navigator.vibrate(0);
-      }
-    } catch (e) {}
-  }
-}
-
-function syncRadarVibrateSwitch() {
-  const btn = document.getElementById("btn-radar-vibrate");
-  if (!btn) return;
-  btn.classList.toggle("active", radarVibrateEnabled);
-  btn.setAttribute("aria-checked", radarVibrateEnabled ? "true" : "false");
-}
 
 function playRadarBeep(isOverspeed) {
   if (!radarSoundEnabled) return;
@@ -1676,10 +1673,8 @@ function updateRadarUI() {
   }
 
   if (isOverspeed) {
-    triggerRadarVibration(true);
     playRadarBeep(true);
   } else if (isNear) {
-    triggerRadarVibration(false);
     playRadarBeep(false);
   }
 }
@@ -2210,9 +2205,68 @@ function updateCarHeadlightByTime() {
   carSvg.classList.toggle("night-mode", isDuskOrNight);
 }
 
+
+// --- Manter Tela Acesa (Screen Wake Lock API + Fallback) ---
+let wakeLockSentinel = null;
+let wakeLockEnabled = true;
+
+async function requestScreenWakeLock() {
+  if (!wakeLockEnabled) return;
+  try {
+    if ("wakeLock" in navigator) {
+      if (wakeLockSentinel && !wakeLockSentinel.released) return;
+      wakeLockSentinel = await navigator.wakeLock.request("screen");
+      wakeLockSentinel.addEventListener("release", () => {
+        updateWakeLockUI();
+      });
+      updateWakeLockUI();
+    }
+  } catch (e) {
+    updateWakeLockUI();
+  }
+}
+
+async function toggleWakeLock() {
+  wakeLockEnabled = !wakeLockEnabled;
+  if (wakeLockEnabled) {
+    await requestScreenWakeLock();
+  } else {
+    try {
+      if (wakeLockSentinel) {
+        await wakeLockSentinel.release();
+        wakeLockSentinel = null;
+      }
+    } catch (e) {}
+    updateWakeLockUI();
+  }
+}
+
+function updateWakeLockUI() {
+  const btn = document.getElementById("btn-wakelock");
+  if (!btn) return;
+  const isLocked = wakeLockEnabled && wakeLockSentinel && !wakeLockSentinel.released;
+  btn.classList.toggle("active", wakeLockEnabled);
+  btn.innerHTML = wakeLockEnabled
+    ? (isLocked ? "☀️ Tela Fixa" : "☀️ Tela Ativa")
+    : "🌙 Tela Normal";
+}
+
+document.addEventListener("visibilitychange", () => {
+  if (document.visibilityState === "visible" && wakeLockEnabled) {
+    requestScreenWakeLock();
+  }
+});
+["touchstart", "click"].forEach(evt => {
+  document.addEventListener(evt, () => {
+    if (wakeLockEnabled && (!wakeLockSentinel || wakeLockSentinel.released)) {
+      requestScreenWakeLock();
+    }
+  }, { passive: true });
+});
+
 initSpeedometerDial();
+requestScreenWakeLock();
 syncMaxSpeedMarkerUI();
-syncRadarVibrateSwitch();
 syncRadarSoundButton();
 applyDirectionUI();
 updateCarHeadlightByTime();
