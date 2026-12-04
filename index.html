@@ -7,8 +7,8 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Roteiro Goiânia">
 <title>Roteiro GPS: Águas Claras (DF) → Goiânia (GO)</title>
-<link rel="icon" type="image/x-icon" href="favicon.ico">
-<link rel="shortcut icon" type="image/x-icon" href="favicon.ico">
+<link rel="manifest" href="data:application/manifest+json,%7B%22name%22%3A%22Roteiro%20GPS%20Goi%C3%A2nia%22%2C%22short_name%22%3A%22Roteiro%20GO%22%2C%22display%22%3A%22standalone%22%2C%22background_color%22%3A%22%230b335c%22%2C%22theme_color%22%3A%22%230b335c%22%7D">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231f4e78'/%3E%3Cpath d='M14 40v-8l6-9h24l6 9v8' fill='%2338bdf8' stroke='%23fff' stroke-width='3'/%3E%3Ccircle cx='21' cy='42' r='5' fill='%230f172a' stroke='%23fff' stroke-width='2.5'/%3E%3Ccircle cx='43' cy='42' r='5' fill='%230f172a' stroke='%23fff' stroke-width='2.5'/%3E%3C/svg%3E">
 <style>
   :root {
     --primary: #1f4e78;
@@ -638,16 +638,74 @@
     align-items: center;
     justify-content: center;
   }
+  .speedo-temp-row {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+  }
+  .temp-side-card {
+    flex: 1 1 0;
+    min-width: 76px;
+    max-width: 104px;
+    background: rgba(15, 23, 42, 0.82);
+    border: 1px solid rgba(56, 189, 248, 0.42);
+    border-radius: 14px;
+    padding: 7px 5px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    box-shadow: 0 6px 14px rgba(0, 0, 0, 0.28);
+    font-variant-numeric: tabular-nums;
+    overflow: hidden;
+  }
+  .temp-side-card.dest {
+    border-color: rgba(74, 222, 128, 0.45);
+  }
+  .temp-side-label {
+    font-size: 7.5px;
+    font-weight: 800;
+    line-height: 1.15;
+    text-transform: uppercase;
+    letter-spacing: 0.1px;
+    color: #38bdf8;
+    margin-bottom: 3px;
+    max-width: 100%;
+    word-break: break-word;
+  }
+  .temp-side-card.dest .temp-side-label {
+    color: #4ade80;
+  }
+  .temp-side-val {
+    font-size: 19px;
+    font-weight: 900;
+    color: #ffffff;
+    line-height: 1.05;
+  }
+  .temp-side-city {
+    font-size: 9px;
+    font-weight: 600;
+    color: rgba(255, 255, 255, 0.72);
+    margin-top: 3px;
+    max-width: 100%;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
   .speedo-box {
     position: relative;
-    width: 262px;
+    width: 196px;
+    flex-shrink: 0;
     display: flex;
     flex-direction: column;
     align-items: center;
   }
   .speedo-svg {
-    width: 262px;
-    height: 171px;
+    width: 196px;
+    height: 128px;
     overflow: visible;
     filter: drop-shadow(0 6px 16px rgba(0, 0, 0, 0.36));
   }
@@ -957,8 +1015,8 @@
       padding-top: 0;
       border-top: none;
     }
-    .speedo-box { width: 280px; }
-    .speedo-svg { width: 280px; height: 182px; }
+    .speedo-box { width: 204px; }
+    .speedo-svg { width: 204px; height: 133px; }
     #speedo-kmh { font-size: 35px; }
     .speedo-unit { font-size: 16px; }
     .next-city-card { padding: 12px 14px; gap: 8px; }
@@ -1195,7 +1253,14 @@
         </div>
 
         <div class="speedometer-section">
-          <div class="speedo-box">
+          <div class="speedo-temp-row">
+            <div class="temp-side-card local" aria-label="Temperatura da primeira cidade">
+              <span class="temp-side-label">Temperatura<br>Atual</span>
+              <span id="temp-local-val" class="temp-side-val">--°C</span>
+              <span id="temp-local-city" class="temp-side-city">Águas Claras</span>
+            </div>
+
+            <div class="speedo-box">
             <svg class="speedo-svg" viewBox="0 0 240 156" xmlns="http://www.w3.org/2000/svg" aria-label="Velocímetro">
               <defs>
                 <linearGradient id="speedoArcGrad" x1="25" y1="120" x2="215" y2="120" gradientUnits="userSpaceOnUse">
@@ -1224,6 +1289,13 @@
                 <span id="speedo-kmh">0</span>
                 <span class="speedo-unit">km/h</span>
               </div>
+            </div>
+          </div>
+
+            <div class="temp-side-card dest" aria-label="Temperatura do destino">
+              <span class="temp-side-label">Temperatura<br>Atual</span>
+              <span id="temp-dest-val" class="temp-side-val">--°C</span>
+              <span id="temp-dest-city" class="temp-side-city">Goiânia</span>
             </div>
           </div>
           <div id="speedo-status">Ative o GPS para medir a velocidade real</div>
@@ -1353,6 +1425,16 @@ const safeStorage = {
     } catch (e) {}
   }
 };
+
+// Carrega imediatamente os radares salvos em cache antes de qualquer requisição de rede
+try {
+  const _cachedRadars = JSON.parse(safeStorage.get(STORAGE_PREFIX + "pardal_radars_cache") || "[]");
+  if (Array.isArray(_cachedRadars) && _cachedRadars.length > 0) {
+    idaRadars = _cachedRadars;
+    const _cachedTime = safeStorage.get(STORAGE_PREFIX + "pardal_radars_updated_at");
+    radarSyncStatus = `${idaRadars.length} radares em cache${_cachedTime ? ` (${_cachedTime})` : ""}`;
+  }
+} catch (e) {}
 
 let direction = safeStorage.get(STORAGE_PREFIX + "direction") === "volta" ? "volta" : "ida";
 let stops = direction === "volta" ? voltaStops : idaStops;
@@ -1499,15 +1581,34 @@ function updateRadarCountDisplay(count, sourceMode) {
   el.textContent = `${safeCount} ${safeCount === 1 ? "radar atualizado" : "radares atualizados"}${suffix}`;
 }
 
+async function fetchWithTimeout(url, options = {}, timeoutMs = 6000) {
+  if (typeof navigator !== "undefined" && navigator.onLine === false) {
+    throw new Error("Offline");
+  }
+  const controller = typeof AbortController !== "undefined" ? new AbortController() : null;
+  const timer = controller ? setTimeout(() => controller.abort(), timeoutMs) : null;
+  try {
+    const resp = await fetch(url, {
+      ...options,
+      signal: controller ? controller.signal : undefined
+    });
+    return resp;
+  } finally {
+    if (timer) clearTimeout(timer);
+  }
+}
+
 async function refreshRadarsFromPardal() {
-  radarSyncStatus = "Sincronizando Murkiriel/pardal...";
-  updateRadarSyncFootnote();
+  if (idaRadars.length === 0) {
+    radarSyncStatus = "Sincronizando Murkiriel/pardal...";
+    updateRadarSyncFootnote();
+  }
 
   try {
     const responses = await Promise.all(
       PARDAL_STATES.map(async uf => {
         const url = `${PARDAL_RAW_BASE}/${uf}/radares.csv`;
-        const resp = await fetch(url, { cache: "no-store" });
+        const resp = await fetchWithTimeout(url, { cache: "no-store" }, 6500);
         if (!resp.ok) throw new Error(`HTTP ${resp.status} em ${uf}`);
         const text = await resp.text();
         return parsePardalCsv(text, uf);
@@ -1515,23 +1616,27 @@ async function refreshRadarsFromPardal() {
     );
 
     const merged = responses.flat().sort((a, b) => a.distIda - b.distIda);
-    idaRadars = merged;
-    safeStorage.set(STORAGE_PREFIX + "pardal_radars_cache", JSON.stringify(merged));
-    safeStorage.set(STORAGE_PREFIX + "pardal_radars_updated_at", new Date().toLocaleTimeString("pt-BR", { hour: "2-digit", minute: "2-digit", second: "2-digit" }));
-    radarSyncStatus = `${merged.length} radares atualizados de Murkiriel/pardal (${PARDAL_STATES.join(", ")})`;
-    updateRadarCountDisplay(merged.length, "live");
-  } catch (err) {
-    let fallbackList = [];
-    try {
-      fallbackList = JSON.parse(safeStorage.get(STORAGE_PREFIX + "pardal_radars_cache") || "[]");
-    } catch (e) {
-      fallbackList = [];
+    if (merged.length > 0) {
+      idaRadars = merged;
+      const nowTime = new Date().toLocaleTimeString("pt-BR", { hour: "2-digit", minute: "2-digit" });
+      safeStorage.set(STORAGE_PREFIX + "pardal_radars_cache", JSON.stringify(merged));
+      safeStorage.set(STORAGE_PREFIX + "pardal_radars_updated_at", nowTime);
+      radarSyncStatus = `${merged.length} radares atualizados (${nowTime})`;
+      updateRadarCountDisplay(merged.length, "live");
     }
-    idaRadars = Array.isArray(fallbackList) ? fallbackList : [];
+  } catch (err) {
+    if (idaRadars.length === 0) {
+      try {
+        const fallbackList = JSON.parse(safeStorage.get(STORAGE_PREFIX + "pardal_radars_cache") || "[]");
+        if (Array.isArray(fallbackList) && fallbackList.length > 0) {
+          idaRadars = fallbackList;
+        }
+      } catch (e) {}
+    }
     const cachedTime = safeStorage.get(STORAGE_PREFIX + "pardal_radars_updated_at");
     radarSyncStatus = idaRadars.length > 0
-      ? `Sem rede agora; usando ${idaRadars.length} radares em cache (${cachedTime || "salvo"})`
-      : "Não foi possível obter radares de Murkiriel/pardal neste carregamento";
+      ? `Modo offline • mantendo ${idaRadars.length} radares salvos${cachedTime ? ` (${cachedTime})` : ""}`
+      : "Modo offline • aguardando conexão para baixar radares";
     updateRadarCountDisplay(idaRadars.length, idaRadars.length > 0 ? "cache" : "none");
   }
 
@@ -1856,6 +1961,7 @@ function toggleDirection() {
   syncMaxSpeedMarkerUI();
   renderTable();
   updateRadarUI();
+  updateTemperatures(true);
 }
 
 function initSpeedometerDial() {
@@ -1982,6 +2088,7 @@ function clampStatsBadgesInsideCard() {
 window.addEventListener("resize", clampStatsBadgesInsideCard);
 
 function setActiveTabUI(activeKey) {
+  safeStorage.set(STORAGE_PREFIX + "active_tab", activeKey);
   document.getElementById("page-roteiro").style.display = activeKey === "roteiro" ? "block" : "none";
   document.getElementById("page-estatistica").style.display = activeKey === "estatistica" ? "flex" : "none";
   document.getElementById("page-radar").style.display = activeKey === "radar" ? "flex" : "none";
@@ -2004,6 +2111,7 @@ function openEstatistica(e) {
   if (e) e.preventDefault();
   setActiveTabUI("estatistica");
   updateProgressGraphic(latestUserCoords);
+  updateTemperatures(false);
   window.scrollTo(0, 0);
 }
 
@@ -2198,6 +2306,7 @@ function onGpsSuccess(position) {
   }
   updateProgressGraphic(latestUserCoords);
   updateRadarUI();
+  updateTemperatures(false);
 
   const nearestStop = stops[nearestIdx];
   const distStr = nearestDist.toFixed(1).replace(".", ",");
@@ -2417,6 +2526,196 @@ document.addEventListener("visibilitychange", () => {
   }, { passive: true });
 });
 
+
+// --- Temperatura Local e Temperatura da Cidade Destino (Open-Meteo) ---
+let lastWeatherFetchTs = 0;
+let lastWeatherKey = "";
+
+function shortCityName(fullName) {
+  return String(fullName || "").replace(/\s*\([^)]*\)\s*/g, "").split("/")[0].trim();
+}
+
+function getSavedTempCache() {
+  try {
+    return JSON.parse(safeStorage.get(STORAGE_PREFIX + "weather_cache") || "{}");
+  } catch (e) {
+    return {};
+  }
+}
+
+function saveTempCache(cityKey, tempVal) {
+  if (typeof tempVal !== "number" || Number.isNaN(tempVal)) return;
+  const cache = getSavedTempCache();
+  cache[cityKey] = { temp: Math.round(tempVal), ts: Date.now() };
+  safeStorage.set(STORAGE_PREFIX + "weather_cache", JSON.stringify(cache));
+}
+
+function applyCachedTemperatures(firstKey, destKey) {
+  const cache = getSavedTempCache();
+  const localValEl = document.getElementById("temp-local-val");
+  const destValEl = document.getElementById("temp-dest-val");
+  if (localValEl && cache[firstKey] && typeof cache[firstKey].temp === "number") {
+    localValEl.textContent = `${cache[firstKey].temp}°C`;
+  }
+  if (destValEl && cache[destKey] && typeof cache[destKey].temp === "number") {
+    destValEl.textContent = `${cache[destKey].temp}°C`;
+  }
+}
+
+async function fetchOpenMeteoTemp(lat, lon) {
+  const url = `https://api.open-meteo.com/v1/forecast?latitude=${lat.toFixed(4)}&longitude=${lon.toFixed(4)}&current=temperature_2m&timezone=auto`;
+  const resp = await fetchWithTimeout(url, { cache: "no-store" }, 5500);
+  if (!resp.ok) throw new Error("Weather HTTP " + resp.status);
+  const data = await resp.json();
+  const temp = data && data.current && typeof data.current.temperature_2m === "number"
+    ? data.current.temperature_2m
+    : null;
+  return temp;
+}
+
+async function updateTemperatures(force = false) {
+  const firstStop = stops[0];
+  const destStop = stops[stops.length - 1];
+
+  const firstLat = firstStop.lat;
+  const firstLon = firstStop.lon;
+  const firstLabel = shortCityName(firstStop.cidade);
+  const destLabel = shortCityName(destStop.cidade);
+  const firstKey = `${firstLat.toFixed(2)},${firstLon.toFixed(2)}`;
+  const destKey = `${destStop.lat.toFixed(2)},${destStop.lon.toFixed(2)}`;
+
+  const localCityEl = document.getElementById("temp-local-city");
+  const destCityEl = document.getElementById("temp-dest-city");
+  if (localCityEl) localCityEl.textContent = firstLabel;
+  if (destCityEl) destCityEl.textContent = destLabel;
+
+  // Preenche imediatamente com o último valor salvo caso esteja sem internet
+  applyCachedTemperatures(firstKey, destKey);
+
+  const cacheKey = `${direction}:${firstKey}->${destKey}`;
+  const now = Date.now();
+  if (!force && cacheKey === lastWeatherKey && (now - lastWeatherFetchTs) < 300000) {
+    return;
+  }
+
+  try {
+    const [firstTemp, destTemp] = await Promise.all([
+      fetchOpenMeteoTemp(firstLat, firstLon),
+      fetchOpenMeteoTemp(destStop.lat, destStop.lon)
+    ]);
+    lastWeatherKey = cacheKey;
+    lastWeatherFetchTs = now;
+    const localValEl = document.getElementById("temp-local-val");
+    const destValEl = document.getElementById("temp-dest-val");
+    if (localValEl && firstTemp !== null) {
+      localValEl.textContent = `${Math.round(firstTemp)}°C`;
+      saveTempCache(firstKey, firstTemp);
+    }
+    if (destValEl && destTemp !== null) {
+      destValEl.textContent = `${Math.round(destTemp)}°C`;
+      saveTempCache(destKey, destTemp);
+    }
+  } catch (e) {
+    // Sem internet: mantém os últimos valores exibidos/salvos em cache sem limpar a tela
+    applyCachedTemperatures(firstKey, destKey);
+  }
+}
+
+// Quando a internet voltar na estrada, sincroniza automaticamente radares e temperaturas
+window.addEventListener("online", () => {
+  refreshRadarsFromPardal();
+  updateTemperatures(true);
+});
+
+window.addEventListener("offline", () => {
+  updateRadarSyncFootnote();
+});
+
+// Persistência completa offline (Cache Storage + IndexedDB + LocalStorage + restauração de aba/estado ao reabrir o browser)
+const OFFLINE_CACHE_NAME = "roteiro-goiania-full-offline-v2";
+const OFFLINE_DB_NAME = "RoteiroGoianiaOfflineDB";
+
+function saveOfflineSnapshotToIDB(key, value) {
+  try {
+    if (!("indexedDB" in window)) return;
+    const req = indexedDB.open(OFFLINE_DB_NAME, 1);
+    req.onupgradeneeded = () => {
+      const db = req.result;
+      if (!db.objectStoreNames.contains("snapshots")) {
+        db.createObjectStore("snapshots");
+      }
+    };
+    req.onsuccess = () => {
+      try {
+        const db = req.result;
+        const tx = db.transaction("snapshots", "readwrite");
+        tx.objectStore("snapshots").put(value, key);
+      } catch (e) {}
+    };
+  } catch (e) {}
+}
+
+function loadOfflineSnapshotFromIDB(key, callback) {
+  try {
+    if (!("indexedDB" in window)) return;
+    const req = indexedDB.open(OFFLINE_DB_NAME, 1);
+    req.onupgradeneeded = () => {
+      const db = req.result;
+      if (!db.objectStoreNames.contains("snapshots")) {
+        db.createObjectStore("snapshots");
+      }
+    };
+    req.onsuccess = () => {
+      try {
+        const db = req.result;
+        const tx = db.transaction("snapshots", "readonly");
+        const getReq = tx.objectStore("snapshots").get(key);
+        getReq.onsuccess = () => {
+          if (getReq.result !== undefined && typeof callback === "function") {
+            callback(getReq.result);
+          }
+        };
+      } catch (e) {}
+    };
+  } catch (e) {}
+}
+
+async function cacheFullPageAndAssetsOffline() {
+  try {
+    const fullHtml = "<!DOCTYPE html>\n" + document.documentElement.outerHTML;
+    saveOfflineSnapshotToIDB("full_html_snapshot", fullHtml);
+    saveOfflineSnapshotToIDB("radars_snapshot", idaRadars);
+    saveOfflineSnapshotToIDB("weather_snapshot", getSavedTempCache());
+
+    if ("caches" in window) {
+      const cache = await caches.open(OFFLINE_CACHE_NAME);
+      const pageUrl = window.location.href.split("#")[0];
+      const htmlResponse = new Response(fullHtml, {
+        status: 200,
+        statusText: "OK",
+        headers: { "Content-Type": "text/html; charset=utf-8" }
+      });
+      await cache.put(pageUrl, htmlResponse.clone());
+      try {
+        const urlObj = new URL(pageUrl);
+        if (urlObj.pathname.endsWith(".html")) {
+          const dirUrl = urlObj.origin + urlObj.pathname.substring(0, urlObj.pathname.lastIndexOf("/") + 1);
+          await cache.put(dirUrl, htmlResponse.clone());
+        }
+      } catch (e) {}
+    }
+  } catch (e) {}
+}
+
+// Registra Service Worker se existir arquivo sw.js no mesmo diretório (GitHub Pages) para interceptar abertura offline do navegador
+(function registerOfflineServiceWorker() {
+  try {
+    if (!("serviceWorker" in navigator)) return;
+    if (window.location.protocol !== "https:" && window.location.hostname !== "localhost") return;
+    navigator.serviceWorker.register("./sw.js", { scope: "./" }).catch(() => {});
+  } catch (e) {}
+})();
+
 initSpeedometerDial();
 requestScreenWakeLock();
 syncMaxSpeedMarkerUI();
@@ -2425,8 +2724,39 @@ applyDirectionUI();
 updateCarHeadlightByTime();
 setInterval(updateCarHeadlightByTime, 30000);
 renderTable();
+
+// Restaura aba que estava aberta antes de fechar o navegador
+const savedTab = safeStorage.get(STORAGE_PREFIX + "active_tab");
+if (savedTab === "estatistica") {
+  setActiveTabUI("estatistica");
+} else if (savedTab === "radar") {
+  setActiveTabUI("radar");
+}
+
+// Recupera backup redundante do IndexedDB caso o storage local tenha sido limpo pelo Safari/Chrome
+loadOfflineSnapshotFromIDB("radars_snapshot", (savedRadars) => {
+  if (idaRadars.length === 0 && Array.isArray(savedRadars) && savedRadars.length > 0) {
+    idaRadars = savedRadars;
+    safeStorage.set(STORAGE_PREFIX + "pardal_radars_cache", JSON.stringify(savedRadars));
+    updateRadarSyncFootnote();
+    updateRadarUI();
+  }
+});
+loadOfflineSnapshotFromIDB("weather_snapshot", (savedWeather) => {
+  if (savedWeather && typeof savedWeather === "object") {
+    const current = getSavedTempCache();
+    const mergedWeather = { ...savedWeather, ...current };
+    safeStorage.set(STORAGE_PREFIX + "weather_cache", JSON.stringify(mergedWeather));
+    const firstKey = `${stops[0].lat.toFixed(2)},${stops[0].lon.toFixed(2)}`;
+    const destKey = `${stops[stops.length - 1].lat.toFixed(2)},${stops[stops.length - 1].lon.toFixed(2)}`;
+    applyCachedTemperatures(firstKey, destKey);
+  }
+});
+
 toggleGPS();
-refreshRadarsFromPardal();
+refreshRadarsFromPardal().finally(() => cacheFullPageAndAssetsOffline());
+updateTemperatures(true).finally(() => cacheFullPageAndAssetsOffline());
+setInterval(() => updateTemperatures(true), 300000);
 </script>
 </body>
 </html>
