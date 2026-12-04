@@ -1269,7 +1269,7 @@
     </div>
 
     <div id="radar-sync-info" class="radar-footnote">
-      Alerta exclusivo: radar à frente no curso (≤ 28°), abaixo de <strong>500 m</strong> e acima do limite de velocidade.
+      Alerta sonoro duplo exclusivo nas faixas de <strong>1.000 m a 900 m</strong> e <strong>300 m a 200 m</strong> (independente da velocidade).
     </div>
   </div>
 </div>
@@ -1542,7 +1542,7 @@ async function refreshRadarsFromPardal() {
 function updateRadarSyncFootnote() {
   const el = document.getElementById("radar-sync-info");
   if (!el) return;
-  el.innerHTML = `${radarSyncStatus} • Alerta exclusivo: radar à frente (≤ 28°), &lt; <strong>500 m</strong> e acima do limite.`;
+  el.innerHTML = `${radarSyncStatus} • Alerta duplo nas faixas <strong>1.000–900 m</strong> e <strong>300–200 m</strong> (qualquer velocidade).`;
 }
 
 function getOrderedRadars() {
@@ -1641,6 +1641,8 @@ function isRadarAheadAndCompatible(radar, userCoords, userHeading, approxTravele
   return radar.distRoute >= approxTraveledKm;
 }
 
+const triggeredRadarZoneAlerts = new Set();
+
 function playRadarToneSequence(pattern) {
   if (!radarSoundEnabled) return;
   try {
@@ -1656,7 +1658,7 @@ function playRadarToneSequence(pattern) {
       const gain = audioCtx.createGain();
       osc.type = waveType;
       osc.frequency.setValueAtTime(freq, audioCtx.currentTime + startOffset);
-      gain.gain.setValueAtTime(0.22, audioCtx.currentTime + startOffset);
+      gain.gain.setValueAtTime(0.25, audioCtx.currentTime + startOffset);
       gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + startOffset + duration);
       osc.connect(gain);
       gain.connect(audioCtx.destination);
@@ -1664,16 +1666,9 @@ function playRadarToneSequence(pattern) {
       osc.stop(audioCtx.currentTime + startOffset + duration);
     };
 
-    if (pattern === "double_fast") {
-      playTone(840, 0.00, 0.10, "sine");
-      playTone(960, 0.14, 0.10, "sine");
-    } else if (pattern === "intermittent") {
-      // Bipes intermitentes contínuos apenas quando < 500m e acima do limite
-      const now = Date.now();
-      if (now - lastBeepTs < 550) return;
-      lastBeepTs = now;
-      playTone(1260, 0.00, 0.09, "sawtooth");
-      playTone(1420, 0.16, 0.09, "sawtooth");
+    if (pattern === "double_fast" || pattern === "double_alert") {
+      playTone(880, 0.00, 0.11, "sine");
+      playTone(1040, 0.16, 0.11, "sine");
     }
   } catch (e) {}
 }
@@ -1763,22 +1758,37 @@ function updateRadarUI() {
   }
 
   const distMeters = nextRadar.distKm * 1000;
-  const isOverLimit = roundedSpeed > nextRadar.limite;
-  // Regra única: alerta visual vermelho pulsante e bip intermitente apenas quando:
-  // 1) radar à frente no curso (com rumo válido), 2) distância < 500m e 3) velocidade GPS > limite
-  const isDanger = hasValidHeading && (distMeters < 500) && isOverLimit;
+  const inZone1000to900 = distMeters >= 900 && distMeters <= 1000;
+  const inZone300to200 = distMeters >= 200 && distMeters <= 300;
+  const inAlertZone = hasValidHeading && (inZone1000to900 || inZone300to200);
 
-  if (isDanger) {
-    playRadarToneSequence("intermittent");
+  // Dispara SOMENTE um alerta duplo por faixa (1000m-900m e 300m-200m), independente da velocidade
+  if (hasValidHeading) {
+    if (inZone1000to900) {
+      const zoneKey1 = `${direction}:${nextRadar.id}:1000_900`;
+      if (!triggeredRadarZoneAlerts.has(zoneKey1)) {
+        triggeredRadarZoneAlerts.add(zoneKey1);
+        playRadarToneSequence("double_alert");
+      }
+    }
+    if (inZone300to200) {
+      const zoneKey2 = `${direction}:${nextRadar.id}:300_200`;
+      if (!triggeredRadarZoneAlerts.has(zoneKey2)) {
+        triggeredRadarZoneAlerts.add(zoneKey2);
+        playRadarToneSequence("double_alert");
+      }
+    }
   }
 
   if (heroCard) {
-    heroCard.classList.remove("alert-warn");
-    heroCard.classList.toggle("alert-danger", isDanger);
+    heroCard.classList.toggle("alert-warn", hasValidHeading && inZone1000to900);
+    heroCard.classList.toggle("alert-danger", hasValidHeading && inZone300to200);
   }
   if (badgeEl) {
-    if (isDanger) {
-      badgeEl.textContent = `⚠️ REDUZA! LIMITE ${nextRadar.limite} KM/H`;
+    if (hasValidHeading && inZone300to200) {
+      badgeEl.textContent = `⚠️ RADAR A ${Math.round(distMeters)} M • LIMITE ${nextRadar.limite} KM/H`;
+    } else if (hasValidHeading && inZone1000to900) {
+      badgeEl.textContent = `● RADAR A ${Math.round(distMeters)} M • LIMITE ${nextRadar.limite} KM/H`;
     } else if (!hasValidHeading) {
       badgeEl.textContent = "● Aguardando rumo GPS";
     } else {
@@ -2319,6 +2329,7 @@ function resetAll() {
   manualDepartures = {};
   passedUpToIndex = -1;
   maxSpeedKmh = 0;
+  triggeredRadarZoneAlerts.clear();
   saveState();
   syncMaxSpeedMarkerUI();
   renderTable();
